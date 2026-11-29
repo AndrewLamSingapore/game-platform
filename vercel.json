@@ -1,6 +1,13 @@
 {
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/assets/previews/live-capture-v2-20261024-45a79efc/:path*",
+      "destination": "/product-previews",
+      "permanent": true
+    }
+  ],
   "functions": {
     "api/cinematic.js": {
       "maxDuration": 30
