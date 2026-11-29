@@ -20,6 +20,7 @@
 - Update the main story page's showcase link text so it no longer promises recordings that are no longer promoted.
 - Add regression checks for current public imagery, the current canonical hostname and truthful tabletop release messaging.
 - Remove the now-unreferenced `preview-media.mjs` playback controller; it no longer has any active video elements or imports and remains recoverable in Git history.
+- Add a narrowly scoped Vercel redirect from the dated archived capture path to the current showcase. This keeps old direct media URLs out of the public runtime while retaining source and Git provenance; it does not redirect other `/assets/` content.
 - Retain the original video captures, captions, transcripts and provenance in versioned source as historical evidence. They contain embedded retired branding; they are **not** re-recorded, re-captioned or represented as current public media. Do not delete evidence or pretend new branding exists inside those video files.
 
 ## Source identifiers retained intentionally
@@ -29,7 +30,7 @@ The following references contain historic or **cross-product contract** identifi
 - Original SQL migration filenames, the pinned 29-input staged baseline, recovery scripts and recorded audit files (including two historical `0004` filenames).
 - `game_platform_loaded`, `game-platform-last-visit`, `window.gamePlatformTrack`, `gp-loaded`: existing telemetry/storage compatibility. The event name is constrained by historical database SQL; a rename requires a migration and downstream analytics plan.
 - Contract enum `source: game-platform` in `contracts/`, generated schema and portfolio simulation, and `api/authority-evidence`'s established upstream URL/schema. Changes must be coordinated in the owning external contracts, not invented locally.
-- Archived product captures inside `assets/previews/live-capture-v2-20261024-45a79efc/` with the old visible product label. Public HTML must not promote them as current video assets.
+- Archived product captures inside `assets/previews/live-capture-v2-20261024-45a79efc/` with the old visible product label. Public HTML must not promote them as current video assets, and the Vercel configuration redirects their old public asset URLs to the current showcase.
 
 ## Live Supabase security advisor snapshot
 

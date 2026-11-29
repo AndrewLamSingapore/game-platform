@@ -35,3 +35,13 @@ test('the public showcase promotes only current Living Worlds imagery and honest
   }
   assert.match(read('index.html'), /Explore Living Worlds and tabletop previews/);
 });
+
+test('outdated public capture URLs are retired through a narrow Vercel redirect', () => {
+  const redirects = JSON.parse(read('vercel.json')).redirects;
+  assert.deepEqual(redirects, [{
+    source: '/assets/previews/live-capture-v2-20261024-45a79efc/:path*',
+    destination: '/product-previews',
+    permanent: true,
+  }]);
+  assert.doesNotMatch(read('product-previews.html'), /live-capture-v2-20261024-45a79efc/);
+});
