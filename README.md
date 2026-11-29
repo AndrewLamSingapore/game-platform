@@ -28,6 +28,18 @@ ORQEVIA’s public walkthrough connects this project to Andrew’s wider work. P
 
 A persistent AI-native role-playing universe where the world remembers what the player did and consequences propagate through campaign state.
 
+## Planned tabletop expansion
+
+An original **Tabletop Mode** is in design, with a deliberately bounded first
+milestone: a single-player Ashen Gate board, twelve original cards, three
+objectives, server-validated turns and resumable saved state. The existing
+Living Worlds narrative experience and its data remain the baseline. **Tabletop
+Mode is not implemented or publicly playable yet.**
+
+Read the [Tabletop Mode implementation blueprint](docs/TABLETOP_IMPLEMENTATION_BLUEPRINT.md)
+for the proposed file layout, data contracts, acceptance tests and clean-up
+rules. Historical migrations and runtime evidence are deliberately preserved.
+
 ## Architecture
 
 - GM Reasoner: bounded creative/stateful reasoner with deterministic fallback.
@@ -47,8 +59,9 @@ A persistent AI-native role-playing universe where the world remembers what the 
 
 Dedicated Supabase project: `vtrfgckzpjgtmqsnumur` (Singapore).
 
-Production web application: `game-platform-wine-nine.vercel.app`.
-Production deployment source: `main`.
+Canonical Vercel project: `game-platform` (project identity checked 29 November 2026).
+Documented URL alias: `game-platform-wine-nine.vercel.app` (still attached to this project as of that check).
+Production deployment source in repository configuration: `main`; present live gameplay requires separate runtime verification.
 
 The repository intentionally contains no service-role keys or private secrets.
 
