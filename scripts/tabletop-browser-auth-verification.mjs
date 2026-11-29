@@ -11,7 +11,7 @@ import { verifyP4ELocalTarget } from './tabletop-auth-edge-verification.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const HOST = '127.0.0.1';
-const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const entry = path.join(ROOT, 'scripts/tabletop-browser-auth-harness.js');
 const contentTypes = new Map([
   ['tabletop/tabletop.css', 'text/css; charset=utf-8'],
