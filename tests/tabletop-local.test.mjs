@@ -108,6 +108,7 @@ test('localhost-only server serves the P2 board and rejects external origins, ba
   assert.equal(page.status, 200);
   assert.match(await page.text(), /The Broken/);
   assert.equal((await fetch(`${base}/tabletop/tabletop-local.js`)).status, 200);
+  assert.equal((await fetch(`${base}/tabletop/tabletop-play.js`)).status, 200);
   assert.equal((await fetch(`${base}/.env`)).status, 404);
   assert.equal((await fetch(`${base}/supabase/migrations/20261129111053_tabletop_sessions_v1.sql`)).status, 404);
   const make = (payload, token = 'local-playtest-only', origin = base) => fetch(`${base}/_dev/tabletop`, {

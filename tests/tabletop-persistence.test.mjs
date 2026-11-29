@@ -167,6 +167,11 @@ test('HTTP boundary requires verified bearer, rejects alien origins and handles 
   assert.equal((await server(new Request(url, { method: 'POST' }))).status, 401);
   assert.equal((await server(make(startBody(), 'verified.jwt', 'https://evil.test'))).status, 403);
   assert.equal((await server(new Request(url, { method: 'OPTIONS', headers: { Origin: 'https://living-worlds-andrew-lam-singapore.vercel.app' } }))).status, 204);
+  const preflight = await server(new Request(url, { method: 'OPTIONS', headers: {
+    Origin: 'https://living-worlds-andrew-lam-singapore.vercel.app',
+    'Access-Control-Request-Headers': 'authorization, apikey, content-type, x-region',
+  } }));
+  assert.match(preflight.headers.get('Access-Control-Allow-Headers'), /x-region/);
   const request = startBody();
   const first = await server(make(request));
   assert.equal(first.status, 200);
