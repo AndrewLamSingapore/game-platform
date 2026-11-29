@@ -109,6 +109,8 @@ The repository intentionally contains no service-role keys or private secrets.
 
 **Game Systems v2 — temporary public guest preview.** Visitors enter with an isolated anonymous identity and can create private campaigns without an email/password login. Guest continuity is browser-bound; clearing browser storage or changing devices can remove access. The temporary mode intentionally produces Supabase anonymous-access advisor warnings, while ownership and campaign-membership predicates remain enforced.
 
+**Live deployment verified 29 November 2026:** the canonical Vercel production deployment and `GET /`, `/tabletop/` and `/api/health` returned healthy HTTP responses at `main` `ceb6696`. The narrative guest preview is live; the tabletop route is an **inspection-only** public preview, not a saved or playable session. The live database still lacks tabletop session tables and the `tabletop-action` Edge Function. The [production deployment record and next release gates](docs/PRODUCTION_DEPLOYMENT_STATUS_20261129.md) distinguish these observed facts from the remaining hosted staging and production acceptance requirements.
+
 
 ## Status and evidence
 
