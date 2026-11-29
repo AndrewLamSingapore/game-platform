@@ -40,6 +40,33 @@ test('the public showcase promotes only current Living Worlds imagery and honest
   assert.match(read('index.html'), /Explore Living Worlds and tabletop previews/);
 });
 
+test('the new adventure gateway shows the two modes without implying tabletop gameplay is live', () => {
+  const home = read('index.html');
+  const showcase = read('product-previews.html');
+  const css = read('adventure-gateway.css');
+
+  assert.match(home, /class="dashboard-hero gateway-hero"/);
+  assert.match(home, /class="gateway-hero-art"/);
+  assert.match(home, /class="mode-gateway" aria-label="Explore Living Worlds modes"/);
+  assert.match(home, /href="#story-openings"/);
+  assert.match(home, /id="story-openings"/);
+  assert.match(home, /PLAYABLE NOW/);
+  assert.match(home, /href="\/product-previews\.html#tabletop"/);
+  assert.match(home, /READ-ONLY · IN DEVELOPMENT/);
+  assert.match(home, /Actions and saving are not live yet/);
+  assert.doesNotMatch(home, /href="\/tabletop\/"/, 'the live dashboard must not link directly to unreleased tabletop mode');
+  assert.match(showcase, /<section id="tabletop" class="tabletop"/);
+  assert.match(home, /\/adventure-gateway\.css\?v=1/);
+  for (const asset of ['ashen-gate-cast.webp', 'neon-midnight-cast.webp', 'last-expedition-cast.webp', 'ashen-gate.webp']) {
+    assert.match(css, new RegExp(asset.replace('.', '\\.')));
+  }
+  assert.match(css, /@media \(max-width: 430px\)/);
+  assert.match(css, /@media \(prefers-reduced-motion: reduce\)/);
+  for (const selector of ['id="campaigns"', 'id="newCampaign"', 'id="joinCampaign"', 'id="guestRetry"']) {
+    assert.ok(home.includes(selector), `${selector} still exists`);
+  }
+});
+
 test('outdated public capture URLs are retired through a narrow Vercel redirect', () => {
   const redirects = JSON.parse(read('vercel.json')).redirects;
   assert.deepEqual(redirects, [{
