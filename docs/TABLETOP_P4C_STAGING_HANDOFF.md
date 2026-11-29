@@ -21,6 +21,8 @@ Only **preview-scoped** environment settings may activate staging:
 
 ```text
 VERCEL_ENV=preview                              # set by Vercel, not manually overridden
+VERCEL_GIT_COMMIT_REF=private-tabletop-staging   # Vercel system branch; other previews disabled
+LIVING_WORLDS_TABLETOP_STAGING_PROJECT_REF=<new independent 20-char ref>
 LIVING_WORLDS_TABLETOP_STAGING_ENABLED=true      # explicit, after commission
 GAME_SUPABASE_URL=https://<independent-staging-ref>.supabase.co
 GAME_SUPABASE_PUBLISHABLE_KEY=<staging publishable key>
@@ -33,6 +35,10 @@ different schema or test campaign inside the production database. Existing
 preview credentials, if any, must be reviewed against the project identity.
 Leave the feature flag unset until the independent project, backup path,
 migration history and cost/budget have been approved.
+The P4H [private staging preparation](TABLETOP_P4H_PRIVATE_STAGING_PREP.md)
+adds the exact branch/ref guard and offline commissioning preflight. The
+feature flag is **false** throughout preparation; the table above describes
+the *eventual* commissioned activation, not today's environment.
 
 ## Guest → saved adventure
 

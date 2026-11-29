@@ -7,7 +7,7 @@ import { createStagingTabletopService } from '../src/tabletop/staging-service.js
 import { createTabletopHttpHandler } from '../supabase/functions/_shared/tabletop-service.js';
 import { createLocalTabletopRpc, LOCAL_ACTOR_ID, LOCAL_CAMPAIGN_ID } from '../src/tabletop/local-rpc.js';
 
-const stagingUrl = 'https://staging-tabletop-fixture.supabase.co';
+const stagingUrl = 'https://stagingtabletopref20.supabase.co';
 const key = 'sb_publishable_fixture_public_key';
 const config = { staging: true, supabaseUrl: stagingUrl, supabaseKey: key, functionRegion: 'ap-southeast-1' };
 const memoryStorage = () => {
@@ -86,6 +86,8 @@ function stagingFixture({ existingCampaign = false, userId = LOCAL_ACTOR_ID, noG
 
 test('staging configuration is impossible in production or with the real production project', () => {
   const env = { VERCEL_ENV: 'preview', LIVING_WORLDS_TABLETOP_STAGING_ENABLED: 'true',
+    VERCEL_GIT_COMMIT_REF: 'private-tabletop-staging',
+    LIVING_WORLDS_TABLETOP_STAGING_PROJECT_REF: 'stagingtabletopref20',
     GAME_SUPABASE_URL: stagingUrl, GAME_SUPABASE_PUBLISHABLE_KEY: key };
   assert.deepEqual(stagingTabletopConfig(env), { staging: true,
     supabaseUrl: stagingUrl, supabaseKey: key, functionRegion: '' });

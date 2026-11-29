@@ -72,6 +72,10 @@ The [P4G joined browser/Auth/Edge gate](docs/TABLETOP_P4G_BROWSER_AUTH_GATE.md)
 drives the original tabletop interface in real Chrome through guest GoTrue,
 PostgREST and the Edge action into a fresh disposable SQL database, then reloads
 server-persisted state. It does not commission hosted staging or public play.
+The [P4H private staging preparation](docs/TABLETOP_P4H_PRIVATE_STAGING_PREP.md)
+locks staged gameplay to one explicit protected preview branch and a new
+independent Supabase project reference, with an offline preflight and hosted
+acceptance checklist. Hosted commissioning and feature activation remain off.
 
 The [29 November refresh and retirement audit](docs/LIVING_WORLDS_REFRESH_AUDIT_20261129.md)
 records the canonical product identity, retired public media, preserved compatibility
