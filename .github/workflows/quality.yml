@@ -1,4 +1,4 @@
-name: Game Platform Quality
+name: Living Worlds Quality
 on:
   push:
     branches: [main]
@@ -50,7 +50,7 @@ jobs:
         run: sleep 45
       - name: Verify production
         env:
-          GAME_PLATFORM_URL: https://game-platform-wine-nine.vercel.app
+          LIVING_WORLDS_URL: https://living-worlds-andrew-lam-singapore.vercel.app
           EXPECTED_REVISION: ${{ github.event_name == 'push' && github.sha || '' }}
         run: |
           for attempt in 1 2 3 4 5; do
