@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 Disallow: /api/
-Sitemap: https://game-platform-wine-nine.vercel.app/sitemap.xml
+Sitemap: https://living-worlds-andrew-lam-singapore.vercel.app/sitemap.xml

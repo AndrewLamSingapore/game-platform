@@ -1,8 +1,8 @@
-[![LIVING WORLDS — A world that remembers your choices.](docs/repository-banner.svg)](https://game-platform-wine-nine.vercel.app/)
+[![LIVING WORLDS — A world that remembers your choices.](docs/repository-banner.svg)](https://living-worlds-andrew-lam-singapore.vercel.app/)
 
 # Living Worlds
 
-[**Open Living Worlds ↗**](https://game-platform-wine-nine.vercel.app/) · [**Discuss this project**](https://authority-engine-app.vercel.app/contact?source=game-platform) · [**Meet Andrew Lam**](https://authority-engine-app.vercel.app/about)
+[**Open Living Worlds ↗**](https://living-worlds-andrew-lam-singapore.vercel.app/) · [**Discuss this project**](https://authority-engine-app.vercel.app/contact?source=game-platform) · [**Meet Andrew Lam**](https://authority-engine-app.vercel.app/about)
 
 An independent working prototype of an AI-assisted persistent role-playing platform. Commercial adoption and outcomes are not asserted.
 
@@ -12,7 +12,7 @@ This product implements Shared Design Language v1 concepts independently. It own
 
 | You want to… | Go to |
 | --- | --- |
-| Explore the prototype | [Living Worlds](https://game-platform-wine-nine.vercel.app/) and [guest-preview limits](#current-release) |
+| Explore the prototype | [Living Worlds](https://living-worlds-andrew-lam-singapore.vercel.app/) and [guest-preview limits](#current-release) |
 | Run or inspect the source | [Architecture](#architecture), [verification](#reproducible-verification-and-remaining-gates) and [fresh installation](docs/FRESH_INSTALL.md) |
 | Discuss or report a problem | [Issues](https://github.com/AndrewLamSingapore/game-platform/issues) and [Discussions](https://github.com/AndrewLamSingapore/game-platform/discussions) · [Wiki](https://github.com/AndrewLamSingapore/game-platform/wiki); include reproduction steps without credentials or private campaign data |
 
@@ -47,7 +47,7 @@ A persistent AI-native role-playing universe where the world remembers what the 
 
 Dedicated Supabase project: `vtrfgckzpjgtmqsnumur` (Singapore).
 
-Production web application: `game-platform-wine-nine.vercel.app`.
+Production web application: `living-worlds-andrew-lam-singapore.vercel.app`.
 Production deployment source: `main`.
 
 The repository intentionally contains no service-role keys or private secrets.
@@ -83,4 +83,4 @@ Independent empty database commissioning uses the deterministic staged CLI path 
 Repository advertising creative, generated through the bounded Higgsfield
 campaign (batch 2026-10-22, zero retries, under the US$0.03 cap):
 
-![Game Platform campaign visual](docs/ads/ad-1600x900.png)
+![Living Worlds campaign visual](docs/ads/ad-1600x900.png)
