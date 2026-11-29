@@ -86,16 +86,18 @@ export function renderStage(doc, stage, index, onCard) {
   $(doc, 'cardList').replaceChildren(...cardElements);
   text(doc, 'handCount', String(state.hand.length).padStart(2, '0'));
 
-  for (const button of $(doc, 'stageTabs').querySelectorAll('button')) {
+  for (const button of $(doc, 'stageTabs').querySelectorAll('button.stage-tab')) {
     button.setAttribute('aria-pressed', String(Number(button.dataset.stageIndex) === index));
   }
-  $(doc, 'previousStage').disabled = index === 0;
-  $(doc, 'nextStage').disabled = index === DEMO_STAGES.length - 1;
+  const previousStage = $(doc, 'previousStage');
+  const nextStage = $(doc, 'nextStage');
+  if (previousStage) previousStage.disabled = index === 0;
+  if (nextStage) nextStage.disabled = index === DEMO_STAGES.length - 1;
   const position = REGIONS[state.location];
   $(doc, 'playerToken').setAttribute('transform', `translate(${position.x} ${position.y})`);
 }
 
-export function renderSelection(doc, stage, selectedRegion, selectedCard) {
+export function renderSelection(doc, stage, selectedRegion, selectedCard, { live = false } = {}) {
   const state = stage.sample;
   for (const place of doc.querySelectorAll('.map-place')) {
     const region = place.dataset.region;
@@ -121,14 +123,18 @@ export function renderSelection(doc, stage, selectedRegion, selectedCard) {
     text(doc, 'detailKicker', `${card.type} · ${card.cost} ACTION POINT`);
     text(doc, 'detailHeading', card.name);
     text(doc, 'detailText', card.description);
-    text(doc, 'detailFoot', 'This is a sample card. In a future live session, the server will validate its cost, ownership and prerequisites.');
+    text(doc, 'detailFoot', live
+      ? 'Select Play selected card to ask the local rules server to validate and commit this action.'
+      : 'This is a sample card. In a future live session, the server will validate its cost, ownership and prerequisites.');
   } else {
     const region = REGIONS[selectedRegion];
     const distance = regionDistance(state.location, selectedRegion);
     text(doc, 'detailKicker', region.kind);
     text(doc, 'detailHeading', region.name);
     text(doc, 'detailText', region.description);
-    text(doc, 'detailFoot', distance === 0 ? 'Your wanderer is here in this sample moment.' : distance === 1 ? 'Adjacent to your sample location. A live move will cost one action point.' : `${distance} connected paths from your sample location. A live game will require each move in sequence.`);
+    text(doc, 'detailFoot', live
+      ? distance === 0 ? 'Your wanderer is here.' : distance === 1 ? 'This adjacent move costs one action point. Select Move to submit it.' : `${distance} connected paths away. Move through adjacent regions in sequence.`
+      : distance === 0 ? 'Your wanderer is here in this sample moment.' : distance === 1 ? 'Adjacent to your sample location. A live move will cost one action point.' : `${distance} connected paths from your sample location. A live game will require each move in sequence.`);
   }
 }
 

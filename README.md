@@ -43,12 +43,17 @@ rule-verified sample checkpoints, map inspection, and card descriptions. It
 does not accept live actions or save data. P3 now adds **source-only** authenticated
 action orchestration, an additive session/event/private-state migration, atomic
 revision-checked saves and idempotent replay receipts. **The P3 migration and Edge
-Function have not been applied or deployed**; live guest play, UI wiring and the
+Function have not been applied or deployed**. P4A/B adds a **localhost-only playable
+development loop** using the same rules and action protocol: movement, card play,
+day transitions, victory/defeat, idempotent retries and reload recovery. This
+does not authenticate real guests or use hosted Postgres. Live guest play and the
 release gate remain future work.
 
 See the [Tabletop Mode implementation blueprint](docs/TABLETOP_IMPLEMENTATION_BLUEPRINT.md)
 for architecture and milestones, and [P3 security and staging gate](docs/TABLETOP_P3_SECURITY.md)
 for the deployment contract and remaining live acceptance checks.
+
+To run the isolated game locally, follow the [P4 localhost playtest guide](docs/TABLETOP_LOCAL_PLAYTEST.md).
 
 The [29 November refresh and retirement audit](docs/LIVING_WORLDS_REFRESH_AUDIT_20261129.md)
 records the canonical product identity, retired public media, preserved compatibility
