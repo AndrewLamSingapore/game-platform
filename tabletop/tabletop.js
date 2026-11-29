@@ -2,6 +2,14 @@
 import { DEMO_STAGES, REGIONS } from '../src/tabletop/demo-data.js';
 import { announce, buildPreviewControls, renderSelection, renderStage } from '../src/tabletop/render.js';
 
+// P2 remains the production default. The P4 harness can be entered only from
+// loopback with an explicit query parameter and a separately started local server.
+const localPlay = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) &&
+  new URLSearchParams(location.search).get('play') === 'local';
+if (localPlay) {
+  const { startLocalPlay } = await import('./tabletop-local.js');
+  await startLocalPlay(document);
+} else {
 const doc = document;
 let stageIndex = 0;
 let selectedRegion = DEMO_STAGES[0].sample.location;
@@ -46,3 +54,4 @@ for (const place of doc.querySelectorAll('.map-place')) {
 doc.getElementById('previousStage').addEventListener('click', () => selectStage(stageIndex - 1));
 doc.getElementById('nextStage').addEventListener('click', () => selectStage(stageIndex + 1));
 selectStage(0);
+}

@@ -1,6 +1,6 @@
 # Living Worlds — Tabletop Mode implementation blueprint
 
-**Status:** P1 rules and P2 read-only UI merged; P3 source-only persistence/auth implementation prepared, **not deployed** · no playable tabletop session
+**Status:** P1 rules, P2 read-only UI and P3 source-only persistence/auth merged; P4A/B localhost playtest source prepared, **not hosted or deployed** · no publicly playable tabletop session
 **Owner:** `AndrewLamSingapore/living-worlds`  
 **Source inspected:** `main` at `d6d8ee726968f22e8d522cea9c1ea754da8ebf0f` (29 November 2026)  
 **Blueprint date:** 29 November 2026  
@@ -19,6 +19,7 @@ The tabletop mode is an **original game**, not a reproduction of *Kingdom Come: 
 - **P1 merged in PR #66:** the deterministic, versioned Ashen Gate rules and content live in `supabase/functions/_shared/`, with seeded replay and legal/illegal action tests. This is server-ready source, not a deployed action endpoint.
 - **P2 interface preview:** `tabletop/index.html`, `tabletop/tabletop.css`, `tabletop/tabletop.js` and `src/tabletop/` provide an original inline SVG board, accessible region and card inspection, quest/HUD panels, six rule-verified sample checkpoints and responsive layouts. The route remains unlinked from the narrative dashboard and declares `noindex`.
 - **P3 in source, behind deployment gate:** `src/tabletop/api-client.js`, `supabase/functions/tabletop-action/`, `supabase/functions/_shared/tabletop-service.js`, and the additive CLI-generated migration `20261129111053_tabletop_sessions_v1.sql` implement authenticated protocol, service-only writes, sanitized public records, private saved hands, exact receipts and atomic revision checks. Local tests exercise replay, access and recovery cases. Nothing has been migrated or deployed to live Supabase; see [P3 security/staging checklist](TABLETOP_P3_SECURITY.md).
+- **P4A/B local playtest source:** `npm run dev:tabletop` serves the existing original board with server-checked Move, Play Card, End Turn, Refresh, Retry and Restart controls. An isolated Node fixture backend uses P1/P3 code but no live auth, database or keys; tests demonstrate local win/loss, exact replay and reload while the process runs. See [localhost guide](TABLETOP_LOCAL_PLAYTEST.md).
 - **Still missing for playability:** a verified separate staging database and real hosted Auth/SQL/Edge integration, live guest campaign create/resume UI, real button-driven card/move actions, and desktop/mobile end-to-end acceptance. Do not mistake selecting a sample checkpoint for applying a game command.
 
 ## 1. Baseline — what actually exists
@@ -252,7 +253,7 @@ Use separate, reviewable commits; preserve the canonical `main`, never force-pus
 - **First milestone:** solo, The Ashen Gate, six areas, twelve cards, three objectives, saved deterministic 10–15-minute loop.
 - **Primary stack:** existing vanilla JS/HTML/CSS frontend, dedicated Supabase Auth/Postgres/Edge Functions and canonical Vercel project.
 - **Deferred:** multiplayer/Realtime and optional AI event commentary until deterministic server play is proven.
-- **Execution state:** rules, read-only UI preview, and P3 authenticated action/persistence source exist. No tabletop production Edge deployment, applied live schema, saved session or playable game is represented as implemented.
+- **Execution state:** rules, read-only public UI preview, P3 authenticated action/persistence source, and an isolated P4 local playable fixture exist. No tabletop production Edge deployment, applied live schema, real guest saved session or publicly playable game is represented as implemented.
 
 ## 12. Primary platform references
 
