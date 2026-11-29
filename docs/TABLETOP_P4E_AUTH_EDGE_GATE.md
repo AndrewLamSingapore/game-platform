@@ -65,10 +65,12 @@ runs its fast deterministic tests without starting Docker.
 ## Remaining beta conditions
 
 - This test uses the actual P4C browser *service/controller* in Node with a
-  strictly intercepted local fetch, but **does not yet automate a real
-  Chromium/mobile browser or the exact Vercel preview page**. The application
-  itself intentionally rejects localhost URLs in its staging configuration;
-  that production restriction is not weakened for CI.
+  strictly intercepted local fetch, not a real Chromium page. The follow-on
+  [P4F browser gate](TABLETOP_P4F_BROWSER_GATE.md) runs the original playable
+  local game in desktop/mobile Chrome. Their two tests are complementary, not
+  one joined hosted browser/Auth/Edge assertion. The application intentionally
+  rejects localhost URLs in its staging configuration; that production
+  restriction is not weakened for CI.
 - Test mobile/desktop visual play, keyboard use, expired sessions, network
   interruptions, and code rollback on a commissioned independent staging
   project before owner acceptance. Browser tokens must remain publishable-only.
