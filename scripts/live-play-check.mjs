@@ -18,7 +18,7 @@ import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 
-const BASE = process.env.LW_PLAY_URL || 'https://game-platform-wine-nine.vercel.app';
+const BASE = process.env.LW_PLAY_URL || 'https://living-worlds-andrew-lam-singapore.vercel.app';
 const SHOTS = process.env.LW_PLAY_SHOTS || path.join(tmpdir(), 'lw-play-shots');
 const EDGE_PATHS = [
   'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',
