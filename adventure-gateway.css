@@ -164,6 +164,15 @@ body > header .tag.brand-lockup {
 .gateway-cta-primary:hover { background: #ffe4ac; }
 .gateway-cta-quiet { border: 1px solid rgba(239, 222, 184, .47); background: rgba(5, 15, 11, .69); color: #f5e6cd; }
 .gateway-cta-quiet:hover { border-color: #f4d5a0; background: rgba(26, 45, 33, .88); }
+.gateway-cta-note {
+  padding: 4px 7px;
+  border: 1px solid rgba(24, 45, 33, .3);
+  border-radius: 999px;
+  color: #324735;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
 .gateway-hero .trust-row { margin-top: 30px; gap: 17px; }
 .gateway-hero .trust-row span {
   min-height: 0;
@@ -193,6 +202,74 @@ body > header .tag.brand-lockup {
 }
 
 .mode-gateway { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-bottom: 74px; }
+
+/* Tabletop is a first-class discovery path, without releasing its gated runtime. */
+.tabletop-spotlight {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1fr 1.03fr;
+  min-height: 555px;
+  margin: 20px 0 22px;
+  border: 1px solid rgba(238, 197, 124, .45);
+  border-radius: 26px;
+  background: #1a1d16;
+  box-shadow: 0 28px 88px rgba(0, 0, 0, .32), inset 0 1px rgba(250, 211, 142, .08);
+}
+.tabletop-spotlight-art { position: relative; overflow: hidden; min-height: 100%; background: #283326; }
+.tabletop-spotlight-art::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(12, 22, 15, .05) 20%, rgba(12, 22, 15, .91) 100%), linear-gradient(90deg, transparent 78%, rgba(25, 29, 22, .7));
+}
+.tabletop-spotlight-art img { display: block; width: 100%; height: 100%; min-height: 555px; object-fit: cover; object-position: center; filter: contrast(1.05) saturate(.82); }
+.tabletop-board-overlay {
+  position: absolute;
+  z-index: 1;
+  right: 30px;
+  bottom: 30px;
+  left: 30px;
+  display: grid;
+  gap: 13px;
+  color: #ffe0a3;
+  font: 700 11px/1.5 'Bricolage Grotesque Variable', sans-serif;
+  letter-spacing: .12em;
+}
+.board-overlay-kicker { color: #ffe2ad; }
+.board-overlay-trail { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+.board-overlay-trail span {
+  display: inline-flex;
+  padding: 7px 9px;
+  border: 1px solid rgba(255, 224, 165, .6);
+  border-radius: 4px;
+  background: rgba(12, 26, 18, .74);
+  color: #f6ecd3;
+  font-size: 10px;
+  letter-spacing: .06em;
+}
+.board-overlay-trail span + span::before { content: '◇'; margin-right: 8px; color: #ebc781; }
+.board-overlay-footer { color: rgba(255, 230, 181, .8); font-size: 10px; }
+.tabletop-spotlight-copy { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: clamp(30px, 5vw, 65px); }
+.tabletop-spotlight-status { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; color: #edce93; font: 800 12px/1.3 'Bricolage Grotesque Variable', sans-serif; letter-spacing: .16em; }
+.status-orbit { font-size: 20px; }
+.tabletop-preview-label { padding: 7px 9px; border: 1px solid rgba(238, 193, 113, .49); border-radius: 999px; color: #f1dba9; background: rgba(218, 162, 75, .1); font-size: 10px; letter-spacing: .095em; }
+.tabletop-spotlight-copy h2 { max-width: 12ch; margin: 27px 0 16px; color: #f7f1e6; font-size: clamp(40px, 4.4vw, 65px); font-weight: 610; line-height: .99; letter-spacing: -.055em; }
+.tabletop-spotlight-copy h2 em { color: #ecc789; font-style: normal; }
+.tabletop-spotlight-copy > p { max-width: 49ch; margin: 0; color: #cdd4c9; font-size: 17px; line-height: 1.6; }
+.tabletop-spotlight-copy > p strong { color: #f7e2b6; font-weight: 750; }
+.tabletop-spotlight-stats { display: flex; width: 100%; gap: 18px; margin: 27px 0 16px; padding: 18px 0; border-top: 1px solid rgba(239, 203, 142, .2); border-bottom: 1px solid rgba(239, 203, 142, .2); }
+.tabletop-spotlight-stats div { flex: 1 1 0; display: grid; gap: 4px; }
+.tabletop-spotlight-stats div + div { padding-left: 16px; border-left: 1px solid rgba(239, 203, 142, .21); }
+.tabletop-spotlight-stats strong { color: #f1d49c; font: 650 33px/1 'Bricolage Grotesque Variable', sans-serif; }
+.tabletop-spotlight-stats span { color: #bcc9bc; font: 700 12px/1.4 'Bricolage Grotesque Variable', sans-serif; letter-spacing: .1em; text-transform: uppercase; }
+.tabletop-spotlight-copy > .tabletop-spotlight-caution { margin: 0 0 19px; color: #edd4a6; font-size: 13px; line-height: 1.45; }
+.tabletop-spotlight-action { display: inline-flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 50px; padding: 12px 18px; border: 1px solid #ebc98d; border-radius: 10px; background: #ebcb91; color: #142015; font: 800 14px/1.4 'Bricolage Grotesque Variable', sans-serif; text-decoration: none; }
+.tabletop-spotlight-action:hover { background: #ffe1a7; }
+.tabletop-spotlight-action:focus-visible { outline: 3px solid #f4d5a0; outline-offset: 4px; }
+.tabletop-spotlight + .mode-gateway { margin-top: 14px; }
 .mode-card {
   position: relative;
   isolation: isolate;
@@ -256,6 +333,11 @@ body > header .tag.brand-lockup {
   .gateway-hero-footer { left: 32px; right: 32px; }
   .mode-card { grid-template-columns: 46px minmax(0, 1fr); gap: 14px; }
   .mode-icon { width: 44px; height: 44px; font-size: 25px; }
+  .tabletop-spotlight { grid-template-columns: .87fr 1.13fr; }
+  .tabletop-spotlight-copy { padding: 30px; }
+  .tabletop-spotlight-copy h2 { font-size: clamp(38px, 5vw, 55px); }
+  .tabletop-spotlight-stats { gap: 9px; }
+  .tabletop-spotlight-stats div + div { padding-left: 10px; }
 }
 
 @media (max-width: 700px) {
@@ -279,6 +361,13 @@ body > header .tag.brand-lockup {
   .gateway-hero .trust-row span { font-size: 10px; }
   .mode-gateway { grid-template-columns: 1fr; gap: 12px; margin-bottom: 48px; }
   .mode-card { min-height: 190px; }
+  .tabletop-spotlight { grid-template-columns: 1fr; border-radius: 22px; }
+  .tabletop-spotlight-art { height: 290px; min-height: 0; }
+  .tabletop-spotlight-art img { height: 290px; min-height: 0; }
+  .tabletop-board-overlay { right: 19px; bottom: 19px; left: 19px; gap: 8px; }
+  .tabletop-spotlight-copy { padding: 29px 24px 33px; }
+  .tabletop-spotlight-copy h2 { margin-top: 20px; font-size: clamp(40px, 9vw, 60px); }
+  .tabletop-spotlight-copy > p { font-size: 16px; }
 }
 
 @media (max-width: 430px) {
@@ -289,6 +378,11 @@ body > header .tag.brand-lockup {
   .gateway-hero .trust-row span:last-child { display: none; }
   .mode-card { grid-template-columns: 42px minmax(0, 1fr); padding: 18px; }
   .mode-content strong { font-size: 27px; }
+  .gateway-cta-note { font-size: 10px; }
+  .tabletop-spotlight-copy { padding: 24px 19px 27px; }
+  .tabletop-spotlight-status { font-size: 11px; letter-spacing: .08em; }
+  .tabletop-spotlight-stats strong { font-size: 29px; }
+  .tabletop-spotlight-stats span { font-size: 10px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
