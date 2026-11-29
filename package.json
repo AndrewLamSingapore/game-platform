@@ -10,6 +10,7 @@
     "test:brand": "node --test tests/brand-identity.test.mjs",
     "test:tabletop": "node --test tests/tabletop-rules.test.mjs tests/tabletop-ui.test.mjs tests/tabletop-persistence.test.mjs tests/tabletop-local.test.mjs tests/tabletop-staging.test.mjs tests/tabletop-auth-edge-ci.test.mjs",
     "test:tabletop-auth-edge": "node scripts/tabletop-auth-edge-ci.mjs",
+    "test:tabletop-browser": "node scripts/tabletop-browser-ci.mjs",
     "dev:tabletop": "node scripts/tabletop-local-server.mjs",
     "test:schema-recovery": "node scripts/schema-recovery.mjs",
     "smoke:production": "node scripts/production-smoke.mjs",
@@ -32,6 +33,7 @@
     "ai": "7.0.85"
   },
   "devDependencies": {
-    "@supabase/supabase-js": "2.95.0"
+    "@supabase/supabase-js": "2.95.0",
+    "playwright": "1.65.1"
   }
 }
