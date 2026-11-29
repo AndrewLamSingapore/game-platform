@@ -50,6 +50,10 @@ See the [Tabletop Mode implementation blueprint](docs/TABLETOP_IMPLEMENTATION_BL
 for architecture and milestones, and [P3 security and staging gate](docs/TABLETOP_P3_SECURITY.md)
 for the deployment contract and remaining live acceptance checks.
 
+The [29 November refresh and retirement audit](docs/LIVING_WORLDS_REFRESH_AUDIT_20261129.md)
+records the canonical product identity, retired public media, preserved compatibility
+contracts, live security advisor observations and remaining staging decisions.
+
 ## Architecture
 
 - GM Reasoner: bounded creative/stateful reasoner with deterministic fallback.
