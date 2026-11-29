@@ -1,6 +1,6 @@
 # Living Worlds — Tabletop Mode implementation blueprint
 
-**Status:** DESIGN ONLY · no Tabletop Mode runtime is claimed or deployed  
+**Status:** P1 rules merged; P2 read-only UI preview implemented · no playable tabletop service or saved session
 **Owner:** `AndrewLamSingapore/living-worlds`  
 **Source inspected:** `main` at `d6d8ee726968f22e8d522cea9c1ea754da8ebf0f` (29 November 2026)  
 **Blueprint date:** 29 November 2026  
@@ -13,6 +13,12 @@ Build **Tabletop Mode** as a separate, original, browser-based RPG inside the ex
 The first milestone is **one complete 10–15-minute adventure that can be played, won or lost, and resumed after a page reload**. A polished illustrated board, deck-building, multiplayer, AI commentary and additional worlds follow only after that loop passes acceptance tests.
 
 The tabletop mode is an **original game**, not a reproduction of *Kingdom Come: Deliverance – The Board Game*. Do not copy its maps, text, icons, cards, trademarks, character likenesses, or distinctive illustration assets. Maintain an origin/license manifest for all new visual and audio assets.
+
+### Implementation checkpoint — 29 November 2026
+
+- **P1 merged in PR #66:** the deterministic, versioned Ashen Gate rules and content live in `supabase/functions/_shared/`, with seeded replay and legal/illegal action tests. This is server-ready source, not a deployed action endpoint.
+- **P2 interface preview:** `tabletop/index.html`, `tabletop/tabletop.css`, `tabletop/tabletop.js` and `src/tabletop/` provide an original inline SVG board, accessible region and card inspection, quest/HUD panels, six rule-verified sample checkpoints and responsive layouts. The route remains unlinked from the narrative dashboard and declares `noindex`.
+- **Still missing for playability:** browser-to-server action protocol, authentication and membership checks, atomic persistence/RLS, reload recovery, real card play and mobile end-to-end acceptance. Do not mistake selecting a sample checkpoint for applying a game command.
 
 ## 1. Baseline — what actually exists
 
@@ -243,7 +249,7 @@ Use separate, reviewable commits; preserve the canonical `main`, never force-pus
 - **First milestone:** solo, The Ashen Gate, six areas, twelve cards, three objectives, saved deterministic 10–15-minute loop.
 - **Primary stack:** existing vanilla JS/HTML/CSS frontend, dedicated Supabase Auth/Postgres/Edge Functions and canonical Vercel project.
 - **Deferred:** multiplayer/Realtime and optional AI event commentary until deterministic server play is proven.
-- **Execution state:** this blueprint is a design artifact. No tabletop production service, schema or playable mode is represented as implemented.
+- **Execution state:** rules source and a read-only UI preview exist. No tabletop production action service, schema, saved session or playable game is represented as implemented.
 
 ## 12. Primary platform references
 

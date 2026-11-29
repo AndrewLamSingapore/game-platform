@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0d1416">
+  <meta name="description" content="An interface-only preview of the original Living Worlds tabletop RPG, The Ashen Gate.">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/tabletop/tabletop.css">
+  <title>Tabletop Mode Preview — Living Worlds</title>
+</head>
+<body>
+  <a class="skip-link" href="#tabletop-map">Skip to the tabletop board</a>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Living Worlds — return to the main experience">
+      <span class="brand-mark" aria-hidden="true">✦</span>
+      <span><strong>LIVING WORLDS</strong><small>TABLETOP MODE</small></span>
+    </a>
+    <div class="topbar-right"><span class="preview-indicator"><span class="signal" aria-hidden="true"></span> Interface preview</span><a class="return-link" href="/">Return to stories <span aria-hidden="true">↗</span></a></div>
+  </header>
+
+  <main class="tabletop-shell">
+    <section class="intro" aria-labelledby="page-title">
+      <div class="intro-copy"><p class="eyebrow">AN ORIGINAL LIVING WORLDS ADVENTURE <span class="divider-star" aria-hidden="true">✧</span> THE ASHEN GATE</p><h1 id="page-title">The Broken <em>Seal</em></h1><p class="intro-lead">Six regions. Three nights. One promise to keep.</p></div>
+      <div class="intro-sigil" aria-hidden="true"><span>III</span><span>✦</span></div>
+    </section>
+
+    <aside class="release-note" aria-label="Prototype limitation"><span class="release-note-icon" aria-hidden="true">ⓘ</span><p><strong>Explore the interface.</strong> These are fixed, rule-verified sample moments—not a live game. Choosing locations and cards shows information only. No actions are submitted, no progress is saved, and the existing story game is unchanged.</p></aside>
+
+    <nav class="chapter-nav" aria-label="Sample moment selection"><div class="chapter-nav-title"><span class="eyebrow">CHAPTER PREVIEWS</span><small>Choose a moment to see how the interface changes.</small></div><div id="stageTabs" class="chapter-tabs"></div></nav>
+
+    <section class="game-grid" aria-label="Tabletop board preview">
+      <aside class="panel campaign-panel" aria-label="Sample character and objectives">
+        <div class="panel-heading"><span class="eyebrow">THE WANDERER</span><span class="panel-number">01 / DOSSIER</span></div>
+        <div class="character-art" aria-hidden="true"><div class="character-sun"></div><div class="character-silhouette"><span class="head"></span><span class="cloak"></span></div><span class="character-art-label">THE WARD'S LAST KEEPER</span></div>
+        <div class="character-name"><h2>Wanderer</h2><span class="character-role">Keeper of the Ward</span></div>
+        <div class="character-stats"><div><span class="stat-label">VITALITY</span><strong id="healthValue">4 / 5</strong><div id="healthPips" class="pips" aria-hidden="true"></div></div><div><span class="stat-label">ACTION POINTS</span><strong id="apValue">3 / 3</strong><div id="apPips" class="pips" aria-hidden="true"></div></div></div>
+        <div class="equipment"><span class="eyebrow">EQUIPMENT</span><p><span class="equipment-icon" aria-hidden="true">◇</span> Empty slot <small>— equipment arrives later</small></p></div>
+        <div class="objectives"><div class="section-title"><h3>Three oaths</h3><span class="mini-filigree" aria-hidden="true">✢</span></div><ol id="objectivesList" class="objectives-list"></ol></div>
+      </aside>
+
+      <section id="tabletop-map" class="panel board-panel" aria-labelledby="board-title" tabindex="-1">
+        <div class="board-head"><div><span class="eyebrow">THE WARDEN'S CHART</span><h2 id="board-title">The Ashen Gate</h2></div><div class="roundel"><span class="roundel-label">DAY</span><strong id="dayValue">01</strong><span class="roundel-max">/ 03</span></div></div>
+        <div class="board-caption"><span id="boardPhase">The first night approaches</span><span>✦ <span id="positionLabel">Gatehouse</span></span></div>
+        <div class="map-frame">
+          <svg id="worldMap" class="world-map" viewBox="0 0 880 570" role="group" aria-label="Interactive sample map. Use arrow-free region buttons in the list below as a keyboard alternative.">
+            <defs>
+              <linearGradient id="parchment" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#39443b"/><stop offset=".46" stop-color="#273931"/><stop offset="1" stop-color="#182b2b"/></linearGradient>
+              <radialGradient id="mapLight"><stop offset="0" stop-color="#d9ba79" stop-opacity=".19"/><stop offset="1" stop-color="#d9ba79" stop-opacity="0"/></radialGradient>
+              <pattern id="stars" width="61" height="56" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r="1" fill="#f1dba3" opacity=".2"/><circle cx="42" cy="49" r=".6" fill="#f1dba3" opacity=".2"/></pattern>
+            </defs>
+            <rect x="0" y="0" width="880" height="570" rx="16" fill="url(#parchment)"/>
+            <rect x="0" y="0" width="880" height="570" fill="url(#stars)"/>
+            <ellipse cx="480" cy="220" rx="410" ry="280" fill="url(#mapLight)"/>
+            <g class="land-contours" aria-hidden="true"><path d="M-30 105 Q100 39 197 102 T391 105 T658 38 T930 90"/><path d="M-20 150 Q101 95 203 155 T397 158 T677 101 T915 143"/><path d="M-70 367 Q94 421 218 385 T473 383 T725 420 T920 360"/><path d="M-65 410 Q91 475 216 439 T473 439 T709 466 T928 422"/><path d="M-50 523 Q104 484 216 523 T475 520 T686 512 T934 497"/><path d="M625-30 Q578 81 653 176 T695 367 T823 590"/><path d="M678-25 Q637 68 711 171 T753 359 T866 590"/></g>
+            <path class="river-shadow" d="M200-30 C171 70 260 119 211 187 S151 365 237 424 S296 532 245 608" aria-hidden="true"/>
+            <path class="river" d="M200-30 C171 70 260 119 211 187 S151 365 237 424 S296 532 245 608" aria-hidden="true"/>
+            <g class="terrain" aria-hidden="true"><path d="M30 121l44-59 30 44 43-61 60 95-26 27-44-25-34 34-27-27-36 28Z"/><path d="M584 79l56-79 53 65 29-37 65 89-34 21-39-28-43 27-35-19-31 20Z"/><path d="M649 414l45-58 30 27 32-55 66 85-24 27-41-15-28 29-44-11Z"/></g>
+            <g class="grove-etch" aria-hidden="true"><path d="M548 136v38m-21-17 21-29 21 29m-61 14v29m-18-14 18-26 19 26m64-3v29m-20-15 20-28 20 28M625 197v34m-18-18 18-30 18 30"/><path d="M780 420v36m-20-18 20-27 20 27m-42 31v27m-14-14 14-20 14 20"/></g>
+            <g class="map-routes" aria-hidden="true"><path d="M124 294Q220 245 306 247"/><path d="M124 294Q236 444 472 455"/><path d="M306 247Q336 150 420 94"/><path d="M306 247Q418 226 542 258"/><path d="M420 94Q521 149 542 258"/><path d="M542 258Q645 217 755 250"/><path d="M472 455Q646 451 755 250"/></g>
+            <g class="ruins" aria-hidden="true"><path d="M74 225v-44h18v15h19v-31h18v35h19v-14h16v39M83 165h12m18-17h11M387 36l33-18 33 18v25h-66zm17 19V34h32v21M735 180l20-13 20 13v24h-40zm6 24v-18h28v18"/></g>
+            <g class="map-places">
+              <g class="map-place" data-region="gatehouse" role="button" tabindex="0" aria-pressed="true" aria-label="Inspect Gatehouse"><circle class="place-aura" cx="124" cy="294" r="40"/><circle class="place-outer" cx="124" cy="294" r="25"/><circle class="place-inner" cx="124" cy="294" r="18"/><text class="place-glyph" x="124" y="302">⌂</text><text class="place-name" x="124" y="351">GATEHOUSE</text></g>
+              <g class="map-place" data-region="lantern-market" role="button" tabindex="0" aria-pressed="false" aria-label="Inspect Lantern Market"><circle class="place-aura" cx="306" cy="247" r="40"/><circle class="place-outer" cx="306" cy="247" r="25"/><circle class="place-inner" cx="306" cy="247" r="18"/><text class="place-glyph" x="306" y="254">✧</text><text class="place-name" x="306" y="304">LANTERN MARKET</text></g>
+              <g class="map-place" data-region="watchtower" role="button" tabindex="0" aria-pressed="false" aria-label="Inspect Watchtower"><circle class="place-aura" cx="420" cy="94" r="40"/><circle class="place-outer" cx="420" cy="94" r="25"/><circle class="place-inner" cx="420" cy="94" r="18"/><text class="place-glyph" x="420" y="102">♜</text><text class="place-name" x="420" y="150">WATCHTOWER</text></g>
+              <g class="map-place" data-region="whisper-grove" role="button" tabindex="0" aria-pressed="false" aria-label="Inspect Whisper Grove"><circle class="place-aura" cx="542" cy="258" r="40"/><circle class="place-outer" cx="542" cy="258" r="25"/><circle class="place-inner" cx="542" cy="258" r="18"/><text class="place-glyph" x="542" y="266">❧</text><text class="place-name" x="542" y="316">WHISPER GROVE</text></g>
+              <g class="map-place" data-region="old-archive" role="button" tabindex="0" aria-pressed="false" aria-label="Inspect Old Archive"><circle class="place-aura" cx="755" cy="250" r="40"/><circle class="place-outer" cx="755" cy="250" r="25"/><circle class="place-inner" cx="755" cy="250" r="18"/><text class="place-glyph" x="755" y="258">▤</text><text class="place-name" x="755" y="309">OLD ARCHIVE</text></g>
+              <g class="map-place" data-region="ashfield-crossing" role="button" tabindex="0" aria-pressed="false" aria-label="Inspect Ashfield Crossing"><circle class="place-aura" cx="472" cy="455" r="40"/><circle class="place-outer" cx="472" cy="455" r="25"/><circle class="place-inner" cx="472" cy="455" r="18"/><text class="place-glyph" x="472" y="463">⚔</text><text class="place-name" x="472" y="512">ASHFIELD CROSSING</text></g>
+            </g>
+            <g id="playerToken" class="player-token" transform="translate(124 294)" aria-hidden="true"><circle r="12"/><circle r="7"/><path d="M0-5L4 0 0 5 -4 0Z"/></g>
+            <g class="compass" transform="translate(810 70)" aria-hidden="true"><circle r="34"/><path d="M0-23V23M-23 0H23M-12-12L12 12M12-12L-12 12"/><path class="compass-needle" d="M0-23L5 1 0-3 -5 1Z"/><text x="0" y="-41">N</text></g>
+            <text class="map-signature" x="36" y="538">THE WARDEN'S CHART · ASHEN GATE</text>
+          </svg>
+        </div>
+        <div class="map-footer"><div class="map-legend"><span><i class="legend-current"></i> Wanderer</span><span><i class="legend-reachable"></i> Adjacent</span><span><i class="legend-selected"></i> Inspected</span></div><div class="map-scale" aria-hidden="true">✦ ─────── ✦</div></div>
+        <div class="region-index"><div class="region-index-heading"><span class="eyebrow">EXPLORE THE REGIONS</span><small>Buttons also work with keyboard</small></div><div id="regionList" class="region-list"></div></div>
+      </section>
+
+      <aside class="panel notes-panel" aria-label="Region and story details"><div class="panel-heading"><span class="eyebrow">FIELD NOTES</span><span class="panel-number">02 / THE JOURNAL</span></div><div class="note-art" aria-hidden="true"><div class="note-orbit"><span>✦</span></div></div><p id="detailKicker" class="eyebrow detail-kicker">ANCIENT REFUGE</p><h2 id="detailHeading">Gatehouse</h2><p id="detailText" class="detail-copy">An old arch keeps watch over the broken ward.</p><div class="note-rule"></div><p id="detailFoot" class="detail-foot">You are here.</p><div class="journey-status"><span class="eyebrow">CURRENT MOMENT</span><h3 id="momentHeading">At the threshold</h3><p id="momentStory">The ward is failing.</p><div id="statusBadge" class="status-badge">The quest is underway</div></div><div class="preview-actions"><button id="previousStage" type="button" class="outline-button">← Previous</button><button id="nextStage" type="button" class="gold-button">Next moment →</button></div></aside>
+    </section>
+
+    <section class="hand-panel panel" aria-labelledby="hand-title"><div class="hand-top"><div><p class="eyebrow">THE HAND YOU WERE DEALT</p><h2 id="hand-title">Wanderer's cards <span id="handCount" class="hand-count">03</span></h2></div><p class="hand-notice">Select a card to read its rule. Card play is disabled in this interface preview.</p></div><div id="cardList" class="card-list" aria-label="Sample card hand"></div></section>
+
+    <footer class="tabletop-footer"><p>Living Worlds · The Ashen Gate · Original tabletop concept</p><p>Preview only — no account, no saved state, no live actions. <a href="/">Return to Living Worlds</a></p></footer>
+  </main>
+  <div id="announcement" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+  <noscript><p class="no-script">JavaScript is required to explore the sample moments. The existing Living Worlds narrative mode remains available from the home page.</p></noscript>
+  <script type="module" src="/tabletop/tabletop.js"></script>
+</body>
+</html>

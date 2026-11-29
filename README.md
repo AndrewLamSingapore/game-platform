@@ -36,6 +36,13 @@ skill cards, three quest objectives, server-checked turns and reload-safe state.
 The existing narrative game and all player data remain independent. **Tabletop
 Mode is not yet publicly playable.**
 
+Implemented development slices: the server-ready pure rules and original
+scenario content (P1), followed by a read-only, responsive interface preview
+at [`/tabletop/`](tabletop/index.html) (P2). This unlinked preview shows six
+rule-verified sample checkpoints, map inspection, and card descriptions. It
+does not accept live actions or save data; the authenticated tabletop endpoint,
+session storage and release gate remain future work.
+
 See the [Tabletop Mode implementation blueprint](docs/TABLETOP_IMPLEMENTATION_BLUEPRINT.md)
 for architecture, milestones and release acceptance gates.
 
