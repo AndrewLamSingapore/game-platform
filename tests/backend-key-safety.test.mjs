@@ -83,6 +83,38 @@ test('health fails closed for a private browser-backend credential', async () =>
   });
 });
 
+test('health uses ORQEVIA as the canonical delivery field while preserving its wire alias', async () => {
+  await withEnvironment({
+    ...backendEnv(publicKey),
+    PRIME_BASE_URL: '', PRIME_EVENT_URL: '', PRIME_SPINE_TOKEN: '',
+    PORTFOLIO_RELAY_URL: 'https://relay.example.invalid/publish',
+    PORTFOLIO_RELAY_TOKEN: 'fixture-relay-token',
+  }, async () => {
+    const res = response();
+    await health({ method: 'GET' }, res);
+    assert.equal(res.statusCode, 200);
+    assert.equal(res.body.product, 'living-worlds');
+    assert.equal(res.body.orqevia_delivery, true);
+    assert.equal(res.body.prime_delivery, res.body.orqevia_delivery);
+    assert.equal(res.body.portfolio_relay, true);
+    assert.equal(JSON.stringify(res.body).includes('fixture-relay-token'), false);
+  });
+});
+
+test('health reports no ORQEVIA delivery when all optional paths are absent', async () => {
+  await withEnvironment({
+    ...backendEnv(publicKey),
+    PRIME_BASE_URL: '', PRIME_EVENT_URL: '', PRIME_SPINE_TOKEN: '',
+    PORTFOLIO_RELAY_URL: '', PORTFOLIO_RELAY_TOKEN: '',
+  }, async () => {
+    const res = response();
+    await health({ method: 'GET' }, res);
+    assert.equal(res.statusCode, 200);
+    assert.equal(res.body.orqevia_delivery, false);
+    assert.equal(res.body.prime_delivery, false);
+  });
+});
+
 test('narration rejects an unsafe backend before authentication or paid calls', async () => {
   await withEnvironment(backendEnv(privateKey), async () => {
     const previous = global.fetch;

@@ -114,6 +114,8 @@ The repository intentionally contains no service-role keys or private secrets.
 
 > Current ORQEVIA source: [ORQEVIA-CURRENT-STATE.md](https://github.com/AndrewLamSingapore/orqevia/blob/main/ORQEVIA-CURRENT-STATE.md), reached through the portfolio pointer [STATUS.md](https://github.com/AndrewLamSingapore/orqevia/blob/main/STATUS.md). Each product owns its source, configuration, contracts and domain records. The [operational manifest](https://github.com/AndrewLamSingapore/orqevia/blob/main/governance/operational-manifest.json) is a dated historical reference. Source, CI, deployment and runtime acceptance are separate evidence.
 
+The [ORQEVIA technical-interface retirement register](docs/ORQEVIA_LEGACY_CONTRACT_RETIREMENT.md) identifies deprecated wire aliases, the canonical portfolio-contract 3.0.0 consumer pin, and the staged checks required before any live SQL or credential retirement.
+
 
 ## Reproducible verification and remaining gates
 
