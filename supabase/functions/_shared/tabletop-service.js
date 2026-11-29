@@ -133,7 +133,7 @@ export function createTabletopHttpHandler({ authenticate, rpc, allowedOrigin }) 
     const headers = {
       'Content-Type': 'application/json', 'Cache-Control': 'no-store',
       'Access-Control-Allow-Origin': safeOrigin || 'null',
-      'Access-Control-Allow-Headers': 'authorization, apikey, content-type, x-client-info',
+      'Access-Control-Allow-Headers': 'authorization, apikey, content-type, x-client-info, x-region',
       'Access-Control-Allow-Methods': 'POST, OPTIONS', Vary: 'Origin',
       'X-Content-Type-Options': 'nosniff',
     };

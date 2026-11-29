@@ -46,14 +46,19 @@ revision-checked saves and idempotent replay receipts. **The P3 migration and Ed
 Function have not been applied or deployed**. P4A/B adds a **localhost-only playable
 development loop** using the same rules and action protocol: movement, card play,
 day transitions, victory/defeat, idempotent retries and reload recovery. This
-does not authenticate real guests or use hosted Postgres. Live guest play and the
-release gate remain future work.
+does not authenticate real guests or use hosted Postgres. P4C adds the **source-only,
+preview-gated staging browser integration**: guest sign-in, a dedicated tabletop
+campaign, owner-scoped session discovery, authenticated requests and recovery.
+No independent staging Supabase project has been commissioned, so live guest play
+and the release gate remain future work.
 
 See the [Tabletop Mode implementation blueprint](docs/TABLETOP_IMPLEMENTATION_BLUEPRINT.md)
 for architecture and milestones, and [P3 security and staging gate](docs/TABLETOP_P3_SECURITY.md)
 for the deployment contract and remaining live acceptance checks.
 
 To run the isolated game locally, follow the [P4 localhost playtest guide](docs/TABLETOP_LOCAL_PLAYTEST.md).
+For the preview-only authenticated wiring and its commissioning requirements, see
+the [P4C staging handoff](docs/TABLETOP_P4C_STAGING_HANDOFF.md).
 
 The [29 November refresh and retirement audit](docs/LIVING_WORLDS_REFRESH_AUDIT_20261129.md)
 records the canonical product identity, retired public media, preserved compatibility

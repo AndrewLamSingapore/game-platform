@@ -10,7 +10,10 @@
 - `tabletop_sessions` holds a **sanitized public** board snapshot and exposes member-only `SELECT`; `tabletop_events` stores public-only event details. Neither is client-writable. The hand, shuffled deck, discarded cards, complete history and per-request reply receipts live in `private` tables, inaccessible through ordinary browser table grants.
 - Every action is computed from the saved state with the versioned deterministic rules. `tabletop_commit_action` atomically locks the session row, rechecks campaign membership, tests `expected_revision`, updates public/private state, appends one event and stores the exact response receipt. All writes roll back together on failure.
 
-This P3 code does **not** yet connect real buttons to authenticated play or create a campaign for the user. That is P4 integration, after staging and security gates.
+P4C now supplies source-only preview-gated browser buttons, guest/campaign
+onboarding and session recovery; these are **not yet commissioned against a
+real staging project**, so authenticated live play is still unverified. See
+[P4C staging handoff](TABLETOP_P4C_STAGING_HANDOFF.md).
 
 ## Wire contract
 

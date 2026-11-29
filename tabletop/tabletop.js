@@ -6,10 +6,25 @@ import { announce, buildPreviewControls, renderSelection, renderStage } from '..
 // loopback with an explicit query parameter and a separately started local server.
 const localPlay = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) &&
   new URLSearchParams(location.search).get('play') === 'local';
+const stagingPlay = /^living-worlds-[a-z0-9]+-andrew-lam-singapore\.vercel\.app$/i.test(location.hostname) &&
+  new URLSearchParams(location.search).get('play') === 'staging';
 if (localPlay) {
   const { startLocalPlay } = await import('./tabletop-local.js');
   await startLocalPlay(document);
+} else if (stagingPlay) {
+  // Requires an independent preview-only server flag and staging credentials.
+  const { startStagingPlay } = await import('./tabletop-staging.js');
+  if (!await startStagingPlay(document)) {
+    initializeReadOnlyPreview();
+    document.querySelector('.preview-indicator').textContent = 'STAGING UNAVAILABLE · READ-ONLY';
+    document.querySelector('.release-note p').textContent = 'Private staging is not commissioned or authenticated. Explore the read-only sample moments; no gameplay action or save is available.';
+    announce(document, 'Private staging is unavailable. Read-only sample moments are shown.');
+  }
 } else {
+  initializeReadOnlyPreview();
+}
+
+function initializeReadOnlyPreview() {
 const doc = document;
 let stageIndex = 0;
 let selectedRegion = DEMO_STAGES[0].sample.location;
