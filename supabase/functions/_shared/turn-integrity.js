@@ -13,8 +13,7 @@
  * functions and the Node test suite can import it.
  */
 
-// Retain the former host until all deployed Edge Functions and bookmarks migrate.
-export const DEFAULT_ALLOWED_ORIGINS = ['https://living-worlds-andrew-lam-singapore.vercel.app', 'https://game-platform-wine-nine.vercel.app'];
+export const DEFAULT_ALLOWED_ORIGINS = ['https://living-worlds-andrew-lam-singapore.vercel.app'];
 
 const LOCAL_ORIGIN = /^http:\/\/(localhost|127\.0\.0\.1)(:\d{1,5})?$/;
 

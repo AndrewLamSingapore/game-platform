@@ -2,7 +2,7 @@
 
 # Living Worlds
 
-[**Open Living Worlds ↗**](https://living-worlds-andrew-lam-singapore.vercel.app/) · [**Discuss this project**](https://authority-engine-app.vercel.app/contact?source=game-platform) · [**Meet Andrew Lam**](https://authority-engine-app.vercel.app/about)
+[**Open Living Worlds ↗**](https://living-worlds-andrew-lam-singapore.vercel.app/) · [**Discuss this project**](https://authority-engine-app.vercel.app/contact?source=living-worlds) · [**Meet Andrew Lam**](https://authority-engine-app.vercel.app/about)
 
 An independent working prototype of an AI-assisted persistent role-playing platform. Commercial adoption and outcomes are not asserted.
 
@@ -14,13 +14,13 @@ This product implements Shared Design Language v1 concepts independently. It own
 | --- | --- |
 | Explore the prototype | [Living Worlds](https://living-worlds-andrew-lam-singapore.vercel.app/) and [guest-preview limits](#current-release) |
 | Run or inspect the source | [Architecture](#architecture), [verification](#reproducible-verification-and-remaining-gates) and [fresh installation](docs/FRESH_INSTALL.md) |
-| Discuss or report a problem | [Issues](https://github.com/AndrewLamSingapore/game-platform/issues) and [Discussions](https://github.com/AndrewLamSingapore/game-platform/discussions) · [Wiki](https://github.com/AndrewLamSingapore/game-platform/wiki); include reproduction steps without credentials or private campaign data |
+| Discuss or report a problem | [Issues](https://github.com/AndrewLamSingapore/living-worlds/issues) and [Discussions](https://github.com/AndrewLamSingapore/living-worlds/discussions) · [Wiki](https://github.com/AndrewLamSingapore/living-worlds/wiki); include reproduction steps without credentials or private campaign data |
 
 [Browse the project and source directory](https://github.com/AndrewLamSingapore/AndrewLamSingapore#selected-work) · [About Andrew](https://authority-engine-app.vercel.app/about)
 
 ## Connected work
 
-[**Explore ORQEVIA**](https://authority-engine-app.vercel.app/orqevia) · [**Meet Andrew**](https://authority-engine-app.vercel.app/about) · [**Start a conversation**](https://authority-engine-app.vercel.app/contact?source=game-platform&intent=collaboration)
+[**Explore ORQEVIA**](https://authority-engine-app.vercel.app/orqevia) · [**Meet Andrew**](https://authority-engine-app.vercel.app/about) · [**Start a conversation**](https://authority-engine-app.vercel.app/contact?source=living-worlds&intent=collaboration)
 
 ORQEVIA’s public walkthrough connects this project to Andrew’s wider work. Public navigation and enquiries do not merge accounts, data or runtime authority. Each product owns its source and domain records. Current operation requires its own deployment and runtime evidence; this README describes source capabilities.
 
