@@ -99,3 +99,6 @@ These are **mocked Supabase Auth/Data API integrations**, not evidence of
 hosted RLS, Edge deployment, mobile visual QA or live persistence.
 
 **Release decision: source ready for review, hosted staging and production NO-GO.**
+
+For real PostgreSQL RLS/concurrency/receipt checks on synthetic users in the
+existing disposable CI recovery database, see [P4D Postgres gate](TABLETOP_P4D_POSTGRES_GATE.md).

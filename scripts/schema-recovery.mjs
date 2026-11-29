@@ -1,11 +1,12 @@
 /** Disposable PostgreSQL/pgvector replay. Never accepts a database URL or credentials. */
 import assert from 'node:assert/strict';
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawn } from 'node:child_process';
 import { createHash, randomUUID } from 'node:crypto';
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { stageFreshDatabase } from './stage-fresh-database.mjs';
+import { verifyTabletopPostgres, verifyTabletopPostgresRestore } from './tabletop-postgres-verification.mjs';
 import { fileURLToPath } from 'node:url';
 
 const commissioning = process.argv.includes('--commissioning');
@@ -61,6 +62,26 @@ function fullFingerprint(database) {
 }
 function sql(database, text, atomic = true) {
   return docker(['exec', '-i', container, 'psql', '-X', '-q', '-A', '-t', '-v', 'ON_ERROR_STOP=1', ...(atomic ? ['-1'] : []), '-U', 'postgres', '-d', database], text).trim();
+}
+function parallelSql(database, text) {
+  // Independent psql process/transaction for real PostgreSQL row-lock races.
+  // It is bound to the test container by its random, validated name.
+  return new Promise((resolve, reject) => {
+    const child = spawn('docker', ['exec', '-i', container, 'psql', '-X', '-q', '-A', '-t',
+      '-v', 'ON_ERROR_STOP=1', '-1', '-U', 'postgres', '-d', database],
+      { env: { ...process.env, POSTGRES_PASSWORD: password }, stdio: ['pipe', 'pipe', 'pipe'] });
+    let stdout = '', stderr = '';
+    const timer = setTimeout(() => child.kill('SIGKILL'), 30000);
+    child.stdout.on('data', chunk => { stdout += chunk; });
+    child.stderr.on('data', chunk => { stderr += chunk; });
+    child.on('error', error => { clearTimeout(timer); reject(error); });
+    child.on('close', code => {
+      clearTimeout(timer);
+      if (code !== 0) reject(new Error(stderr.replaceAll(password, '[redacted]').slice(0,2000)));
+      else resolve(stdout.trim());
+    });
+    child.stdin.end(text);
+  });
 }
 const identity = id => `set local role authenticated; set local request.jwt.claim.sub='${id}';`;
 const server = 'set local role service_role;';
@@ -268,6 +289,9 @@ try {
   assert.equal(sql('candidate', `${identity(outsider)} select public.admit_game_narration('${campaign}');`), 'f');
   pass('turn concurrency, stale-scene rejection and paid-call quota admission');
 
+  const tabletopFixture = await verifyTabletopPostgres({ database: 'candidate', owner, outsider, campaign,
+    sql, parallelSql, rejects, pass });
+
   prepare('ambiguous'); apply('ambiguous', '0001_game_platform_v1.sql');
   sql('ambiguous', 'alter table public.campaigns add column title text;');
   rejects('ambiguous', migrationText(repair), /Ambiguous game schema/);
@@ -281,6 +305,8 @@ try {
   docker(['exec', '-i', container, 'pg_restore', '--exit-on-error', '-U', 'postgres', '-d', 'recovered'], dump);
   assert.equal(fingerprint('recovered'), saved);
   assert.equal(sql('recovered', `${identity(outsider)} select count(*) from public.campaigns;`), '0');
+  verifyTabletopPostgresRestore({ sql, database: 'recovered', fixture: tabletopFixture });
+  pass('tabletop receipts, private state and member RLS survive backup restore');
   pass('backup restores to independent empty database with state and RLS retained', `${dump.length} bytes of synthetic fixture backup`);
   if (commissioning) {
     assert.equal(fullFingerprint('recovered'), fullSaved, 'all public/auth/ledger rows plus schema must restore exactly');
@@ -310,7 +336,7 @@ try {
     assert.equal(fullFingerprint('recovered'), afterFuture);
     pass('normal future migration applies once; baseline ledger and existing state retained');
   }
-  console.log(JSON.stringify({ status: 'PASS', checks, limitations: ['PostgreSQL roles/auth.uid fixture models Supabase DB identity; actual Auth, PostgREST, Deno deployment and browser gameplay are not executed.', commissioning ? 'Fresh CLI staging is tested on isolated PostgreSQL with Supabase identity fixtures; managed Auth/PostgREST/Edge and cloud recovery remain separate gates.' : 'Historical Supabase version collision remains; production migration history is never changed by this suite.'] }));
+  console.log(JSON.stringify({ status: 'PASS', checks, limitations: ['Real PostgreSQL RLS, service-role RPC, concurrent transactions and restore are exercised with synthetic auth.uid fixtures; actual GoTrue-issued JWTs, PostgREST, Deno deployment and browser gameplay are not executed.', commissioning ? 'Fresh CLI staging is tested on isolated PostgreSQL with Supabase identity fixtures; managed Auth/PostgREST/Edge and cloud recovery remain separate gates.' : 'Historical Supabase version collision remains; production migration history is never changed by this suite.'] }));
 } catch (error) {
   console.error(`FAIL recovery suite: ${error.message.replaceAll(password, '[redacted]')}`);
   if (error.stderr) console.error(String(error.stderr).replaceAll(password, '[redacted]'));

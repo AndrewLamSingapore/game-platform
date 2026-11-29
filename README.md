@@ -59,6 +59,9 @@ for the deployment contract and remaining live acceptance checks.
 To run the isolated game locally, follow the [P4 localhost playtest guide](docs/TABLETOP_LOCAL_PLAYTEST.md).
 For the preview-only authenticated wiring and its commissioning requirements, see
 the [P4C staging handoff](docs/TABLETOP_P4C_STAGING_HANDOFF.md).
+The [P4D disposable PostgreSQL gate](docs/TABLETOP_P4D_POSTGRES_GATE.md)
+adds real SQL/RLS/concurrent-commit and restore assertions to the existing
+isolated CI recovery job; it does not claim real Supabase Auth or hosted play.
 
 The [29 November refresh and retirement audit](docs/LIVING_WORLDS_REFRESH_AUDIT_20261129.md)
 records the canonical product identity, retired public media, preserved compatibility
