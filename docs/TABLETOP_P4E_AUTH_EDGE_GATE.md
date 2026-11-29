@@ -48,6 +48,8 @@ scope and are not targets.**
 
 Only a completed successful CI job with all `PASS P4E` markers establishes
 this evidence. Source tests alone **do not** establish runtime success.
+The same CI stack now also runs the follow-on
+[P4G joined real-browser gate](TABLETOP_P4G_BROWSER_AUTH_GATE.md) before cleanup.
 
 ## Run on a Docker-capable machine
 
@@ -64,13 +66,12 @@ runs its fast deterministic tests without starting Docker.
 
 ## Remaining beta conditions
 
-- This test uses the actual P4C browser *service/controller* in Node with a
-  strictly intercepted local fetch, not a real Chromium page. The follow-on
-  [P4F browser gate](TABLETOP_P4F_BROWSER_GATE.md) runs the original playable
-  local game in desktop/mobile Chrome. Their two tests are complementary, not
-  one joined hosted browser/Auth/Edge assertion. The application intentionally
-  rejects localhost URLs in its staging configuration; that production
-  restriction is not weakened for CI.
+- The P4E assertions use the actual P4C browser *service/controller* in Node
+  with a strictly intercepted local fetch. The [P4F browser gate](TABLETOP_P4F_BROWSER_GATE.md)
+  separately tests the in-memory game in Chrome. P4G adds an actual Chrome page
+  joined to this isolated Auth/Data API/Edge stack. None of these is a hosted
+  staging deployment. The application intentionally rejects localhost URLs in
+  its staging configuration; that production restriction is not weakened for CI.
 - Test mobile/desktop visual play, keyboard use, expired sessions, network
   interruptions, and code rollback on a commissioned independent staging
   project before owner acceptance. Browser tokens must remain publishable-only.

@@ -7,6 +7,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { stageFreshDatabase } from './stage-fresh-database.mjs';
 import { verifyP4EAuthEdge, verifyP4ELocalTarget } from './tabletop-auth-edge-verification.mjs';
+import { verifyP4GBrowserAuthEdge } from './tabletop-browser-auth-verification.mjs';
 
 if (process.argv.length !== 2) throw new Error('P4E takes no arguments, targets or credentials');
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -79,8 +80,10 @@ try {
   if (!healthy) throw new Error('Local Edge readiness timed out: ' + redact(servingOutput));
   await verifyP4EAuthEdge({ url, publicKey, secretKey });
   console.log('PASS P4E complete real local GoTrue/PostgREST/Edge integration');
+  await verifyP4GBrowserAuthEdge({ url, publicKey, secretKey });
+  console.log('PASS P4G complete joined Chromium/GoTrue/PostgREST/Edge/PostgreSQL gate');
 } catch (error) {
-  console.error('FAIL P4E local stack: ' + redact(error.stderr || error.message || error).slice(-2500));
+  console.error('FAIL P4E/P4G joined local stack: ' + redact(error.stderr || error.message || error).slice(-2500));
   process.exitCode = 1;
 } finally {
   if (functionRunner && functionRunner.exitCode === null) {
