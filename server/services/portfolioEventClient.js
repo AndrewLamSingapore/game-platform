@@ -6,8 +6,9 @@ function configuration() {
   return {
     supabaseUrl: process.env.SUPABASE_URL,
     serviceKey: process.env.SUPABASE_SERVICE_ROLE_KEY,
-    primeUrl: process.env.PRIME_EVENT_URL || (process.env.PRIME_BASE_URL ? `${process.env.PRIME_BASE_URL.replace(/\/$/, '')}/api/cognitive/events` : ''),
-    primeToken: process.env.PRIME_SPINE_TOKEN,
+    // Compatibility-only direct route: the supported production path is PORTFOLIO_RELAY_*.
+    legacyEventUrl: process.env.PRIME_EVENT_URL || (process.env.PRIME_BASE_URL ? `${process.env.PRIME_BASE_URL.replace(/\/$/, '')}/api/cognitive/events` : ''),
+    legacyEventToken: process.env.PRIME_SPINE_TOKEN,
     relayUrl: process.env.PORTFOLIO_RELAY_URL,
     relayToken: process.env.PORTFOLIO_RELAY_TOKEN,
   };
@@ -56,14 +57,14 @@ export async function enqueuePortfolioEvent(event, { fetchImpl = fetch, signal =
   }
 }
 
-export async function sendPortfolioEvent(event, { url = configuration().primeUrl, token = configuration().primeToken, fetchImpl = fetch, signal = AbortSignal.timeout(OPTIONAL_DELIVERY_TIMEOUT_MS) } = {}) {
+export async function sendPortfolioEvent(event, { url = configuration().legacyEventUrl, token = configuration().legacyEventToken, fetchImpl = fetch, signal = AbortSignal.timeout(OPTIONAL_DELIVERY_TIMEOUT_MS) } = {}) {
   assertContract('portfolio-event-v1', event);
   if (!url || !token) {
     const relay = await enqueueViaRelay(event, { fetchImpl, signal });
     return relay.queued ? { sent: true, queued: true, relay: true } : { sent: false, reason: relay.reason };
   }
   const response = await fetchImpl(url, { method: 'POST', signal, headers: { 'content-type': 'application/json', authorization: `Bearer ${token}` }, body: JSON.stringify(event) });
-  if (!response.ok) throw new Error(`PRIME event ingestion failed: ${response.status}`);
+  if (!response.ok) throw new Error(`Legacy event delivery failed: ${response.status}`);
   return { sent: true, response: await response.json(), relay: false };
 }
 
