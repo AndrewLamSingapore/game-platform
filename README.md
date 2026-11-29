@@ -62,6 +62,10 @@ the [P4C staging handoff](docs/TABLETOP_P4C_STAGING_HANDOFF.md).
 The [P4D disposable PostgreSQL gate](docs/TABLETOP_P4D_POSTGRES_GATE.md)
 adds real SQL/RLS/concurrent-commit and restore assertions to the existing
 isolated CI recovery job; it does not claim real Supabase Auth or hosted play.
+The [P4E isolated Auth/Edge gate](docs/TABLETOP_P4E_AUTH_EDGE_GATE.md) uses
+a disposable local Supabase stack to exercise real anonymous JWTs, PostgREST
+access control and the Deno turn endpoint. Browser visual acceptance and hosted
+staging are separate, unreleased gates.
 
 The [29 November refresh and retirement audit](docs/LIVING_WORLDS_REFRESH_AUDIT_20261129.md)
 records the canonical product identity, retired public media, preserved compatibility

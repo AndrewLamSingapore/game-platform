@@ -102,3 +102,4 @@ hosted RLS, Edge deployment, mobile visual QA or live persistence.
 
 For real PostgreSQL RLS/concurrency/receipt checks on synthetic users in the
 existing disposable CI recovery database, see [P4D Postgres gate](TABLETOP_P4D_POSTGRES_GATE.md).
+The next isolated local stack verifier is [P4E Auth/Edge gate](TABLETOP_P4E_AUTH_EDGE_GATE.md).

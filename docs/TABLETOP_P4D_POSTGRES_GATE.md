@@ -64,9 +64,10 @@ container means **P4D Postgres verification is unverified**, not passed.
 ## Remaining release gates
 
 - A real disposable **local Supabase Auth + PostgREST + Edge Functions** stack
-  with two GoTrue-issued anonymous JWTs, verified authorizations and actual
-  browser requests is still required. The PostgreSQL `auth.uid()` fixture is
-  not a substitute for token issuance or token revocation.
+  with distinct GoTrue-issued anonymous JWTs and verified authorizations is
+  addressed by the follow-on [P4E Auth/Edge gate](TABLETOP_P4E_AUTH_EDGE_GATE.md).
+  The PostgreSQL `auth.uid()` fixture here is not a substitute for that evidence,
+  and neither gate asserts token revocation after ordinary sign-out.
 - Test server isolation, CORS/Origin, actual host-only config, rate limits,
   cross-user hand privacy, session expiry, mobile/keyboard gameplay and the
   complete win/loss/reload experience on that stack.
