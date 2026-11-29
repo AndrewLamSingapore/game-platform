@@ -40,8 +40,11 @@ scope and are not targets.**
 5. A new browser-service controller reloads the real saved session; three
    nightfalls, defeat and restart preserve a monotonic revision and private
    storage boundary.
-6. The real Edge HTTP boundary echoes an allowed localhost browser origin and
-   denies an untrusted origin.
+6. The real Edge HTTP boundary permits an allowed localhost browser-origin
+   request and denies an untrusted-origin request with `origin_forbidden`, no
+   private data and HTTP 403. The local Supabase API gateway may normalize the
+   downstream `Access-Control-Allow-Origin` response header to `*`, so header
+   echo alone is **not** used as evidence of authorization or CORS protection.
 
 Only a completed successful CI job with all `PASS P4E` markers establishes
 this evidence. Source tests alone **do not** establish runtime success.
