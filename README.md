@@ -40,11 +40,15 @@ Implemented development slices: the server-ready pure rules and original
 scenario content (P1), followed by a read-only, responsive interface preview
 at [`/tabletop/`](tabletop/index.html) (P2). This unlinked preview shows six
 rule-verified sample checkpoints, map inspection, and card descriptions. It
-does not accept live actions or save data; the authenticated tabletop endpoint,
-session storage and release gate remain future work.
+does not accept live actions or save data. P3 now adds **source-only** authenticated
+action orchestration, an additive session/event/private-state migration, atomic
+revision-checked saves and idempotent replay receipts. **The P3 migration and Edge
+Function have not been applied or deployed**; live guest play, UI wiring and the
+release gate remain future work.
 
 See the [Tabletop Mode implementation blueprint](docs/TABLETOP_IMPLEMENTATION_BLUEPRINT.md)
-for architecture, milestones and release acceptance gates.
+for architecture and milestones, and [P3 security and staging gate](docs/TABLETOP_P3_SECURITY.md)
+for the deployment contract and remaining live acceptance checks.
 
 ## Architecture
 
