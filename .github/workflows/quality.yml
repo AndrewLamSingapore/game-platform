@@ -37,11 +37,11 @@ jobs:
       - name: Verify schema, isolation and restore without production credentials
         run: npm run test:schema-recovery
   tabletop-auth-edge:
-    # Real Auth, REST and Edge against a newly created localhost Supabase stack.
+    # Real Chrome, Auth, REST, Edge and SQL in one fresh localhost stack.
     # No GitHub secrets, hosted project, Vercel preview, or production traffic.
     if: github.event_name == 'pull_request' || github.event_name == 'push'
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
@@ -52,7 +52,9 @@ jobs:
       - uses: supabase/setup-cli@1dedf2c611547ede7232d26866dd3c56ab903bbb # v1; existing pinned action
         with:
           version: 2.121.0
-      - name: Real isolated Supabase Auth, Data API and Edge tests
+      - name: Verify runner-provided Chrome
+        run: google-chrome --version
+      - name: Real isolated Auth, Data API, Edge and browser-to-saved-state tests
         run: npm run test:tabletop-auth-edge
   tabletop-browser:
     # Only temporary loopback fixture sessions. No hosted Auth, production data,

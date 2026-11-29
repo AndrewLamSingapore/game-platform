@@ -44,9 +44,10 @@ not establish it.
 
 P4F uses the **original in-memory localhost server**, not the P4E real GoTrue
 Auth/Edge stack. P4E separately proves genuine JWTs, PostgREST ownership and
-atomic Edge traffic in the disposable database. Their combined tests do **not**
-yet prove browser → GoTrue → hosted Edge → persisted hosted staging gameplay
-in one independently commissioned deployment. Expired token handling, dropped
+atomic Edge traffic in the disposable database. The follow-on
+[P4G joined browser/Auth/Edge gate](TABLETOP_P4G_BROWSER_AUTH_GATE.md) tests
+their real browser-to-persistence path in a single disposable local stack,
+**not** an independently commissioned hosted staging deployment. Expired token handling, dropped
 reply recovery, wider assistive-technology testing, mobile hardware and
 visual product acceptance are additional release gates.
 

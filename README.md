@@ -64,11 +64,14 @@ adds real SQL/RLS/concurrent-commit and restore assertions to the existing
 isolated CI recovery job; it does not claim real Supabase Auth or hosted play.
 The [P4E isolated Auth/Edge gate](docs/TABLETOP_P4E_AUTH_EDGE_GATE.md) uses
 a disposable local Supabase stack to exercise real anonymous JWTs, PostgREST
-access control and the Deno turn endpoint. Browser visual acceptance and hosted
-staging are separate, unreleased gates.
+access control and the Deno turn endpoint.
 The [P4F browser gate](docs/TABLETOP_P4F_BROWSER_GATE.md) adds real desktop,
 390px and 320px Chrome gameplay/reload/keyboard/touch tests on disposable
 localhost-only sessions; hosted browser-to-Edge acceptance remains separate.
+The [P4G joined browser/Auth/Edge gate](docs/TABLETOP_P4G_BROWSER_AUTH_GATE.md)
+drives the original tabletop interface in real Chrome through guest GoTrue,
+PostgREST and the Edge action into a fresh disposable SQL database, then reloads
+server-persisted state. It does not commission hosted staging or public play.
 
 The [29 November refresh and retirement audit](docs/LIVING_WORLDS_REFRESH_AUDIT_20261129.md)
 records the canonical product identity, retired public media, preserved compatibility
