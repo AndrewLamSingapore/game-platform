@@ -28,6 +28,17 @@ ORQEVIA’s public walkthrough connects this project to Andrew’s wider work. P
 
 A persistent AI-native role-playing universe where the world remembers what the player did and consequences propagate through campaign state.
 
+## Planned Tabletop Mode
+
+An original tabletop adventure, **Ashen Gate — The Broken Seal**, is in staged
+development. Its first target is a solo six-region board with twelve original
+skill cards, three quest objectives, server-checked turns and reload-safe state.
+The existing narrative game and all player data remain independent. **Tabletop
+Mode is not yet publicly playable.**
+
+See the [Tabletop Mode implementation blueprint](docs/TABLETOP_IMPLEMENTATION_BLUEPRINT.md)
+for architecture, milestones and release acceptance gates.
+
 ## Architecture
 
 - GM Reasoner: bounded creative/stateful reasoner with deterministic fallback.
