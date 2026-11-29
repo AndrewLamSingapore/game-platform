@@ -28,6 +28,10 @@ test('the public showcase promotes only current Living Worlds imagery and honest
     'historical pre-rename recordings must not be presented as current product videos');
   assert.match(showcase, /Interface preview only/);
   assert.match(showcase, /not yet a saved or playable game/);
+  assert.match(showcase, /Read the deployment status and release gates/);
+  const status = read('docs/PRODUCTION_DEPLOYMENT_STATUS_20261129.md');
+  assert.match(status, /Tabletop Mode is not a live playable or saved game/);
+  assert.match(status, /NO-GO/);
   for (const asset of ['ashen-gate-cast.webp', 'neon-midnight-cast.webp',
     'last-expedition-cast.webp', 'ashen-gate.webp']) {
     assert.ok(showcase.includes(`/assets/worlds/${asset}`));
