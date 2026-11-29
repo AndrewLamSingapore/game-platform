@@ -46,13 +46,15 @@ test('narration sanitiser leaves clean prose untouched and bounds its length', (
 });
 
 test('browser origins are allow-listed instead of wildcarded', () => {
-  assert.equal(resolveCorsOrigin('https://game-platform-wine-nine.vercel.app'), 'https://game-platform-wine-nine.vercel.app');
+  assert.equal(resolveCorsOrigin('https://living-worlds-andrew-lam-singapore.vercel.app'), 'https://living-worlds-andrew-lam-singapore.vercel.app');
+  assert.equal(resolveCorsOrigin('https://game-platform-wine-nine.vercel.app'), null);
   assert.equal(resolveCorsOrigin('http://localhost:4178'), 'http://localhost:4178');
   assert.equal(resolveCorsOrigin('https://evil.example'), null);
   assert.equal(resolveCorsOrigin(''), null);
   assert.equal(resolveCorsOrigin(undefined), null);
   assert.equal(resolveCorsOrigin('https://preview.example', 'https://preview.example'), 'https://preview.example');
-  assert.ok(allowedOrigins().includes('https://game-platform-wine-nine.vercel.app'));
+  assert.ok(allowedOrigins().includes('https://living-worlds-andrew-lam-singapore.vercel.app'));
+  assert.ok(!allowedOrigins().includes('https://game-platform-wine-nine.vercel.app'));
 });
 
 test('edge functions no longer emit a wildcard CORS origin', () => {

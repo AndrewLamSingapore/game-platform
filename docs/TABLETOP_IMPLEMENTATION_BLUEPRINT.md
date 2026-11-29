@@ -1,14 +1,14 @@
 # Living Worlds — Tabletop Mode implementation blueprint
 
 **Status:** DESIGN ONLY · no Tabletop Mode runtime is claimed or deployed  
-**Owner:** `AndrewLamSingapore/game-platform`  
-**Source inspected:** `main` at `4acd9431f8436a08f24fb88a18ffd84ad6e389c6` (26 November 2026)  
+**Owner:** `AndrewLamSingapore/living-worlds`  
+**Source inspected:** `main` at `d6d8ee726968f22e8d522cea9c1ea754da8ebf0f` (29 November 2026)  
 **Blueprint date:** 29 November 2026  
 **Product principle:** preserve the existing Living Worlds narrative experience, its player data, and the product's sovereign runtime.
 
 ## Executive decision
 
-Build **Tabletop Mode** as a separate, original, browser-based RPG inside the existing Game Platform repository, beginning with a short single-player adventure in **The Ashen Gate**. Reuse the current anonymous Supabase login, campaign membership, world entities, stats, equipment concepts, Vercel deployment and test approach. Introduce a dedicated deterministic tabletop rules engine and versioned session state. Do not wire the existing probabilistic AI narration into the authoritative board-game action path.
+Build **Tabletop Mode** as a separate, original, browser-based RPG inside the existing Living Worlds repository, beginning with a short single-player adventure in **The Ashen Gate**. Reuse the current anonymous Supabase login, campaign membership, world entities, stats, equipment concepts, Vercel deployment and test approach. Introduce a dedicated deterministic tabletop rules engine and versioned session state. Do not wire the existing probabilistic AI narration into the authoritative board-game action path.
 
 The first milestone is **one complete 10–15-minute adventure that can be played, won or lost, and resumed after a page reload**. A polished illustrated board, deck-building, multiplayer, AI commentary and additional worlds follow only after that loop passes acceptance tests.
 
@@ -86,7 +86,7 @@ Future, transport only: authorized Realtime Broadcast → refresh snapshot
 
 **Why not extend `gm-turn`?** Its text-first narrative choices, turn reservations and SSE response have different consistency and latency requirements. Board actions should be fast, deterministic and fully atomic, with AI able to decorate a committed result later.
 
-**Why not rewrite in React immediately?** `game-platform` is a small static HTML/ES-module application with no frontend build step. For the six-region pilot, an accessible inline/external SVG map, plain DOM cards and ES modules reduce conversion risk. Assess an SVG/canvas renderer and optional build tooling only when asset density, animation or editor needs justify it.
+**Why not rewrite in React immediately?** Living Worlds is a small static HTML/ES-module application with no frontend build step. For the six-region pilot, an accessible inline/external SVG map, plain DOM cards and ES modules reduce conversion risk. Assess an SVG/canvas renderer and optional build tooling only when asset density, animation or editor needs justify it.
 
 ## 4. Proposed repository additions
 
@@ -214,17 +214,17 @@ Mark the milestone **PLAYABLE** only when every step passes with a production-li
 
 **Preserve as working or historical evidence:** the entire existing narrative runtime, game memory and player data, migrations (including collision history), recovery scripts, historical audits, compatibility contracts, output recordings and tests. Do not delete files merely because their names include `legacy`, `PRIME`, `0004`, or an older date.
 
-**Current confirmed observations (29 November 2026):** Vercel returns one project named `game-platform`, with domain aliases `game-platform-wine-nine.vercel.app`, `game-platform-andrew-lam-singapore.vercel.app`, and `game-platform-git-main-andrew-lam-singapore.vercel.app`. The `wine-nine` hostname is therefore **not proven obsolete** as a URL. The Vercel project reported `live:false` and a latest READY deployment with no production `target` in that response; these fields alone do not prove a playable live production release. Verify the resolved URL and real user flow before changing canonical/OG URLs, smoke defaults, CORS allow-lists or marketing claims. Project name and domain alias are different concepts.
+**Current confirmed observations (29 November 2026):** The in-place renamed Vercel project is `living-worlds` (`prj_qChRa1e7NSvFYbaovNgHk8NxxKpn`), and the canonical website is `https://living-worlds-andrew-lam-singapore.vercel.app/`. The retired public hostname was disconnected and subsequently returned HTTP 404. Production deployment `d6d8ee726968f22e8d522cea9c1ea754da8ebf0f` was READY and `/api/health` returned HTTP 200 with configuration-scope health. These observations verify product identity and deployment, **not** the proposed tabletop mode or an end-to-end production gameplay release.
 
 **Refresh candidates, requiring independent verification before removal/replacement:**
 
-- Canonical/share URLs in `README.md`, `index.html`, `product-previews.html`, `ecosystem-link.js`, `sitemap.xml`, smoke scripts and tests; change consistently after confirming the public production domain.
+- Canonical/share URLs in `README.md`, `index.html`, `product-previews.html`, `ecosystem-link.js`, `sitemap.xml`, smoke scripts and tests; the public identity and primary smoke target now use Living Worlds. Recheck any future added references against the verified domain.
 - Claims in the README about production health vs. genuine live game turns; keep source capabilities distinct from runtime evidence.
 - Optional competitive architecture descriptions: retain only documented/instrumented abilities, never imply a running matchmaking system.
 - Media and large generated assets: check actual code references, provenance and ownership before deleting; never prune historical proof or customer-relevant assets blindly.
 - Supabase dependency/CLI versions: the repo's `docs/FRESH_INSTALL.md` records a v2.121.0-tested CLI, while upstream CLI v3 (November 2026) changed default target/consent behavior. Pin the proven toolchain until a staged upgrade is reviewed, with no production reset.
 
-**Removal rule:** classify each candidate as `REFERENCED`, `HISTORICAL`, `PROVEN DEAD`, or `UNVERIFIED`. Remove only `PROVEN DEAD` files with a corresponding regression test and a Git-recoverable review commit. Preserve redirects and user-facing links until their replacements are confirmed. No project deletion, deployment deletion or database reset is part of this blueprint.
+**Removal rule:** classify each candidate as `REFERENCED`, `HISTORICAL`, `PROVEN DEAD`, or `UNVERIFIED`. Remove only `PROVEN DEAD` files with a corresponding regression test and a Git-recoverable review commit. The retired public route and domain were deliberately removed after confirming the replacement. Do not reintroduce them or delete referenced migrations, runtime identities, or saved data. No project deletion, deployment deletion or database reset is part of this blueprint.
 
 ## 10. Delivery/release strategy
 
@@ -251,6 +251,6 @@ Use separate, reviewable commits; preserve the canonical `main`, never force-pus
 - [Supabase Realtime authorization](https://supabase.com/docs/guides/realtime/authorization)
 - [Supabase Broadcast](https://supabase.com/docs/guides/realtime/broadcast)
 - [Supabase CLI v3 migration notice](https://supabase.com/changelog/supabase-cli-v3)
-- [Existing Game Platform audit](SOVEREIGNTY_AUDIT_20261021.md)
+- [Historical game sovereignty audit](SOVEREIGNTY_AUDIT_20261021.md)
 - [Existing fresh installation and recovery path](FRESH_INSTALL.md)
 

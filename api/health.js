@@ -13,7 +13,7 @@ export default async function handler(req, res) {
     backend_configured: backend,
     health_scope: 'configuration',
     game_master: { streaming: true, end_to_end_checked_by_health: false },
-    product: 'game-platform',
+    product: 'living-worlds',
     revision: process.env.VERCEL_GIT_COMMIT_SHA || null,
     simulation: 'bounded-v1',
     portfolio_outbox: localOutbox || relay,

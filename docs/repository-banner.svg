@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1280" height="360" viewBox="0 0 1280 360" role="img" aria-labelledby="title description">
-  <title id="title">LIVING WORLDS — game platform / persistent role-play</title>
+  <title id="title">LIVING WORLDS — a world that remembers your choices</title>
   <desc id="description">A world that remembers your choices. Campaign memory / Deterministic rules / Bounded AI.</desc>
   <defs>
     <linearGradient id="background" x2="1" y2="1"><stop stop-color="#0b1120"/><stop offset="1" stop-color="#17273c"/></linearGradient>
@@ -18,7 +18,7 @@
       <circle cx="90" cy="90" r="6" fill="#c1a2ff" stroke="none"/>
     </g>
     <g font-family="Segoe UI,Arial,sans-serif">
-      <text x="64" y="68" fill="#f3bf78" font-size="15" font-weight="700" letter-spacing="2.6">GAME PLATFORM / PERSISTENT ROLE-PLAY</text>
+      <text x="64" y="68" fill="#f3bf78" font-size="15" font-weight="700" letter-spacing="2.6">LIVING WORLDS / PERSISTENT ROLE-PLAY</text>
       <text x="60" y="154" fill="#f4f7fc" font-size="60" font-weight="700" letter-spacing="-1.5">LIVING WORLDS</text>
       <text x="64" y="210" fill="#e0e8f4" font-size="28">A world that remembers your choices.</text>
       <text x="64" y="252" fill="#b9c9de" font-size="19">Campaign memory / Deterministic rules / Bounded AI</text>

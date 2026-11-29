@@ -1,8 +1,8 @@
-[![LIVING WORLDS — A world that remembers your choices.](docs/repository-banner.svg)](https://game-platform-wine-nine.vercel.app/)
+[![LIVING WORLDS — A world that remembers your choices.](docs/repository-banner.svg)](https://living-worlds-andrew-lam-singapore.vercel.app/)
 
 # Living Worlds
 
-[**Open Living Worlds ↗**](https://game-platform-wine-nine.vercel.app/) · [**Discuss this project**](https://authority-engine-app.vercel.app/contact?source=game-platform) · [**Meet Andrew Lam**](https://authority-engine-app.vercel.app/about)
+[**Open Living Worlds ↗**](https://living-worlds-andrew-lam-singapore.vercel.app/) · [**Discuss this project**](https://authority-engine-app.vercel.app/contact?source=living-worlds) · [**Meet Andrew Lam**](https://authority-engine-app.vercel.app/about)
 
 An independent working prototype of an AI-assisted persistent role-playing platform. Commercial adoption and outcomes are not asserted.
 
@@ -12,15 +12,15 @@ This product implements Shared Design Language v1 concepts independently. It own
 
 | You want to… | Go to |
 | --- | --- |
-| Explore the prototype | [Living Worlds](https://game-platform-wine-nine.vercel.app/) and [guest-preview limits](#current-release) |
+| Explore the prototype | [Living Worlds](https://living-worlds-andrew-lam-singapore.vercel.app/) and [guest-preview limits](#current-release) |
 | Run or inspect the source | [Architecture](#architecture), [verification](#reproducible-verification-and-remaining-gates) and [fresh installation](docs/FRESH_INSTALL.md) |
-| Discuss or report a problem | [Issues](https://github.com/AndrewLamSingapore/game-platform/issues) and [Discussions](https://github.com/AndrewLamSingapore/game-platform/discussions) · [Wiki](https://github.com/AndrewLamSingapore/game-platform/wiki); include reproduction steps without credentials or private campaign data |
+| Discuss or report a problem | [Issues](https://github.com/AndrewLamSingapore/living-worlds/issues) and [Discussions](https://github.com/AndrewLamSingapore/living-worlds/discussions) · [Wiki](https://github.com/AndrewLamSingapore/living-worlds/wiki); include reproduction steps without credentials or private campaign data |
 
 [Browse the project and source directory](https://github.com/AndrewLamSingapore/AndrewLamSingapore#selected-work) · [About Andrew](https://authority-engine-app.vercel.app/about)
 
 ## Connected work
 
-[**Explore ORQEVIA**](https://authority-engine-app.vercel.app/orqevia) · [**Meet Andrew**](https://authority-engine-app.vercel.app/about) · [**Start a conversation**](https://authority-engine-app.vercel.app/contact?source=game-platform&intent=collaboration)
+[**Explore ORQEVIA**](https://authority-engine-app.vercel.app/orqevia) · [**Meet Andrew**](https://authority-engine-app.vercel.app/about) · [**Start a conversation**](https://authority-engine-app.vercel.app/contact?source=living-worlds&intent=collaboration)
 
 ORQEVIA’s public walkthrough connects this project to Andrew’s wider work. Public navigation and enquiries do not merge accounts, data or runtime authority. Each product owns its source and domain records. Current operation requires its own deployment and runtime evidence; this README describes source capabilities.
 
@@ -28,17 +28,16 @@ ORQEVIA’s public walkthrough connects this project to Andrew’s wider work. P
 
 A persistent AI-native role-playing universe where the world remembers what the player did and consequences propagate through campaign state.
 
-## Planned tabletop expansion
+## Planned Tabletop Mode
 
-An original **Tabletop Mode** is in design, with a deliberately bounded first
-milestone: a single-player Ashen Gate board, twelve original cards, three
-objectives, server-validated turns and resumable saved state. The existing
-Living Worlds narrative experience and its data remain the baseline. **Tabletop
-Mode is not implemented or publicly playable yet.**
+An original tabletop adventure, **Ashen Gate — The Broken Seal**, is in staged
+development. Its first target is a solo six-region board with twelve original
+skill cards, three quest objectives, server-checked turns and reload-safe state.
+The existing narrative game and all player data remain independent. **Tabletop
+Mode is not yet publicly playable.**
 
-Read the [Tabletop Mode implementation blueprint](docs/TABLETOP_IMPLEMENTATION_BLUEPRINT.md)
-for the proposed file layout, data contracts, acceptance tests and clean-up
-rules. Historical migrations and runtime evidence are deliberately preserved.
+See the [Tabletop Mode implementation blueprint](docs/TABLETOP_IMPLEMENTATION_BLUEPRINT.md)
+for architecture, milestones and release acceptance gates.
 
 ## Architecture
 
@@ -59,9 +58,8 @@ rules. Historical migrations and runtime evidence are deliberately preserved.
 
 Dedicated Supabase project: `vtrfgckzpjgtmqsnumur` (Singapore).
 
-Canonical Vercel project: `game-platform` (project identity checked 29 November 2026).
-Documented URL alias: `game-platform-wine-nine.vercel.app` (still attached to this project as of that check).
-Production deployment source in repository configuration: `main`; present live gameplay requires separate runtime verification.
+Production web application: `living-worlds-andrew-lam-singapore.vercel.app`.
+Production deployment source: `main`.
 
 The repository intentionally contains no service-role keys or private secrets.
 
@@ -96,4 +94,4 @@ Independent empty database commissioning uses the deterministic staged CLI path 
 Repository advertising creative, generated through the bounded Higgsfield
 campaign (batch 2026-10-22, zero retries, under the US$0.03 cap):
 
-![Game Platform campaign visual](docs/ads/ad-1600x900.png)
+![Living Worlds campaign visual](docs/ads/ad-1600x900.png)
