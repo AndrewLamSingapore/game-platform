@@ -37,7 +37,7 @@ test('the public showcase promotes only current Living Worlds imagery and honest
     assert.ok(showcase.includes(`/assets/worlds/${asset}`));
     assert.ok(existsSync(new URL(`../assets/worlds/${asset}`, import.meta.url)));
   }
-  assert.match(read('index.html'), /Explore Living Worlds and tabletop previews/);
+  assert.match(read('index.html'), /Discover The Tabletop/);
 });
 
 test('the new adventure gateway shows the two modes without implying tabletop gameplay is live', () => {
@@ -48,6 +48,17 @@ test('the new adventure gateway shows the two modes without implying tabletop ga
   assert.match(home, /class="dashboard-hero gateway-hero"/);
   assert.match(home, /class="gateway-hero-art"/);
   assert.match(home, /class="mode-gateway" aria-label="Explore Living Worlds modes"/);
+  assert.match(home, /class="tabletop-spotlight" aria-labelledby="tabletop-spotlight-title"/);
+  assert.match(home, /THE BROKEN SEAL · REGIONAL MAP/);
+  assert.match(home, /INTERFACE PREVIEW ONLY/);
+  assert.match(home, /No tabletop turns are submitted and no progress is saved yet/);
+  assert.match(home, /06<\/strong><span>Regions/);
+  assert.match(home, /12<\/strong><span>Card copies/);
+  assert.match(home, /03<\/strong><span>Objectives/);
+  assert.ok(home.indexOf('class="tabletop-spotlight"') < home.indexOf('id="story-openings"'),
+    'the tabletop spotlight appears before the narrative story grid');
+  assert.ok(home.indexOf('gateway-cta gateway-cta-primary" href="/product-previews.html#tabletop"') > 0,
+    'tabletop discovery is the primary action in the hero');
   assert.match(home, /href="#story-openings"/);
   assert.match(home, /id="story-openings"/);
   assert.match(home, /PLAYABLE NOW/);
@@ -56,7 +67,8 @@ test('the new adventure gateway shows the two modes without implying tabletop ga
   assert.match(home, /Actions and saving are not live yet/);
   assert.doesNotMatch(home, /href="\/tabletop\/"/, 'the live dashboard must not link directly to unreleased tabletop mode');
   assert.match(showcase, /<section id="tabletop" class="tabletop"/);
-  assert.match(home, /\/adventure-gateway\.css\?v=1/);
+  assert.match(home, /\/adventure-gateway\.css\?v=2/);
+  assert.match(css, /\.tabletop-spotlight \{/);
   for (const asset of ['ashen-gate-cast.webp', 'neon-midnight-cast.webp', 'last-expedition-cast.webp', 'ashen-gate.webp']) {
     assert.match(css, new RegExp(asset.replace('.', '\\.')));
   }
