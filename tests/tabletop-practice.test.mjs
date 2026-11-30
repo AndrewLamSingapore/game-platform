@@ -49,7 +49,7 @@ test('practice is a separate public URL; authenticated and read-only gates remai
   const entry = read('tabletop/tabletop.js');
   const script = read('tabletop/tabletop-practice.js');
   const route = JSON.parse(read('vercel.json')).rewrites;
-  assert.ok(route.some(item => item.source === '/tabletop/practice' && item.destination === '/tabletop/index.html'));
+  assert.ok(route.some(item => item.source === '/tabletop/practice' && item.destination === '/tabletop'));
   assert.match(entry, /const practicePlay = \/\^\\\/tabletop\\\/practice/);
   assert.match(entry, /else if \(stagingPlay\)/);
   assert.match(script, /createPracticeController/);
