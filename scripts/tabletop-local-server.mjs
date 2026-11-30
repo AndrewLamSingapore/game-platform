@@ -16,9 +16,11 @@ const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; cha
   '.css': 'text/css; charset=utf-8', '.woff2': 'font/woff2', '.svg': 'image/svg+xml' };
 
 function staticPath(pathname) {
-  if (pathname === '/' || pathname === '/tabletop' || pathname === '/tabletop/') return 'tabletop/index.html';
+  if (pathname === '/' || pathname === '/tabletop' || pathname === '/tabletop/' ||
+      pathname === '/tabletop/practice' || pathname === '/tabletop/practice/') return 'tabletop/index.html';
   if (/^\/tabletop\/[a-z-]+\.(?:js|css)$/.test(pathname) ||
       /^\/src\/tabletop\/[a-z-]+\.js$/.test(pathname) ||
+      ['/supabase/functions/_shared/tabletop-rules.js', '/supabase/functions/_shared/tabletop-content.js'].includes(pathname) ||
       /^\/assets\/fonts\/[a-z0-9-]+\.woff2$/.test(pathname) ||
       pathname === '/favicon.svg') return pathname.slice(1);
   return null;

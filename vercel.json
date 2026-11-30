@@ -8,6 +8,12 @@
       "permanent": true
     }
   ],
+  "rewrites": [
+    {
+      "source": "/tabletop/practice",
+      "destination": "/tabletop/index.html"
+    }
+  ],
   "functions": {
     "api/cinematic.js": {
       "maxDuration": 30

@@ -27,7 +27,8 @@ test('the public showcase promotes only current Living Worlds imagery and honest
   assert.doesNotMatch(showcase, /<video\b|live-capture-v2-|game-trailer-60s|game-teaser-15s/,
     'historical pre-rename recordings must not be presented as current product videos');
   assert.match(showcase, /Interface preview only/);
-  assert.match(showcase, /not yet a saved or playable game/);
+  assert.match(showcase, /saved, server-backed tabletop mode is not yet publicly playable/);
+  assert.match(showcase, /browser-only practice adventure/);
   assert.match(showcase, /Read the deployment status and release gates/);
   const status = read('docs/PRODUCTION_DEPLOYMENT_STATUS_20261129.md');
   assert.match(status, /Tabletop Mode is not a live playable or saved game/);
@@ -37,10 +38,10 @@ test('the public showcase promotes only current Living Worlds imagery and honest
     assert.ok(showcase.includes(`/assets/worlds/${asset}`));
     assert.ok(existsSync(new URL(`../assets/worlds/${asset}`, import.meta.url)));
   }
-  assert.match(read('index.html'), /Discover The Tabletop/);
+  assert.match(read('index.html'), /Play the Tabletop/);
 });
 
-test('the new adventure gateway shows the two modes without implying tabletop gameplay is live', () => {
+test('the adventure gateway offers clearly labelled disposable practice without implying saved play is live', () => {
   const home = read('index.html');
   const showcase = read('product-previews.html');
   const css = read('adventure-gateway.css');
@@ -50,21 +51,21 @@ test('the new adventure gateway shows the two modes without implying tabletop ga
   assert.match(home, /class="mode-gateway" aria-label="Explore Living Worlds modes"/);
   assert.match(home, /class="tabletop-spotlight" aria-labelledby="tabletop-spotlight-title"/);
   assert.match(home, /THE BROKEN SEAL · REGIONAL MAP/);
-  assert.match(home, /INTERFACE PREVIEW ONLY/);
-  assert.match(home, /No tabletop turns are submitted and no progress is saved yet/);
+  assert.match(home, /FREE BROWSER PRACTICE/);
+  assert.match(home, /No account, network game actions, cloud save or connection to existing campaigns/);
   assert.match(home, /06<\/strong><span>Regions/);
   assert.match(home, /12<\/strong><span>Card copies/);
   assert.match(home, /03<\/strong><span>Objectives/);
   assert.ok(home.indexOf('class="tabletop-spotlight"') < home.indexOf('id="story-openings"'),
     'the tabletop spotlight appears before the narrative story grid');
-  assert.ok(home.indexOf('gateway-cta gateway-cta-primary" href="/product-previews.html#tabletop"') > 0,
+  assert.ok(home.indexOf('gateway-cta gateway-cta-primary" href="/tabletop/practice"') > 0,
     'tabletop discovery is the primary action in the hero');
   assert.match(home, /href="#story-openings"/);
   assert.match(home, /id="story-openings"/);
   assert.match(home, /PLAYABLE NOW/);
-  assert.match(home, /href="\/product-previews\.html#tabletop"/);
-  assert.match(home, /READ-ONLY · IN DEVELOPMENT/);
-  assert.match(home, /Actions and saving are not live yet/);
+  assert.match(home, /href="\/tabletop\/practice"/);
+  assert.match(home, /PRACTICE · NO SAVE/);
+  assert.match(home, /Real campaign saves are not live yet/);
   assert.doesNotMatch(home, /href="\/tabletop\/"/, 'the live dashboard must not link directly to unreleased tabletop mode');
   assert.match(showcase, /<section id="tabletop" class="tabletop"/);
   assert.match(home, /\/adventure-gateway\.css\?v=2/);
