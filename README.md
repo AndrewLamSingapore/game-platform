@@ -12,7 +12,7 @@ This product implements Shared Design Language v1 concepts independently. It own
 
 | You want to… | Go to |
 | --- | --- |
-| Explore the prototype | [Living Worlds](https://living-worlds-andrew-lam-singapore.vercel.app/) and [guest-preview limits](#current-release) |
+| Explore the prototype | [Living Worlds](https://living-worlds-andrew-lam-singapore.vercel.app/), [browser-only tabletop practice](https://living-worlds-andrew-lam-singapore.vercel.app/tabletop/practice), and [guest-preview limits](#current-release) |
 | Run or inspect the source | [Architecture](#architecture), [verification](#reproducible-verification-and-remaining-gates) and [fresh installation](docs/FRESH_INSTALL.md) |
 | Discuss or report a problem | [Issues](https://github.com/AndrewLamSingapore/living-worlds/issues) and [Discussions](https://github.com/AndrewLamSingapore/living-worlds/discussions) · [Wiki](https://github.com/AndrewLamSingapore/living-worlds/wiki); include reproduction steps without credentials or private campaign data |
 
@@ -33,14 +33,19 @@ A persistent AI-native role-playing universe where the world remembers what the 
 An original tabletop adventure, **Ashen Gate — The Broken Seal**, is in staged
 development. Its first target is a solo six-region board with twelve original
 skill cards, three quest objectives, server-checked turns and reload-safe state.
-The existing narrative game and all player data remain independent. **Tabletop
-Mode is not yet publicly playable.**
+The existing narrative game and all player data remain independent. A separate
+**browser-only practice adventure** now supports moves, cards, day changes,
+victory/defeat and restart. It uses the same deterministic scenario rules with
+no login, network action, persistence or access to real campaigns; **the
+server-authoritative saved Tabletop Mode is not yet publicly playable.**
 
 Implemented development slices: the server-ready pure rules and original
 scenario content (P1), followed by a read-only, responsive interface preview
-at [`/tabletop/`](tabletop/index.html) (P2). This unlinked preview shows six
+at [`/tabletop/`](tabletop/index.html) (P2). Its read-only preview shows six
 rule-verified sample checkpoints, map inspection, and card descriptions. It
-does not accept live actions or save data. P3 now adds **source-only** authenticated
+does not accept live actions or save data. Its distinct
+[`/tabletop/practice`](https://living-worlds-andrew-lam-singapore.vercel.app/tabletop/practice)
+route is a disposable client-only game, not an authenticated P4 release. P3 adds **source-only** authenticated
 action orchestration, an additive session/event/private-state migration, atomic
 revision-checked saves and idempotent replay receipts. **The P3 migration and Edge
 Function have not been applied or deployed**. P4A/B adds a **localhost-only playable
@@ -109,7 +114,7 @@ The repository intentionally contains no service-role keys or private secrets.
 
 **Game Systems v2 — temporary public guest preview.** Visitors enter with an isolated anonymous identity and can create private campaigns without an email/password login. Guest continuity is browser-bound; clearing browser storage or changing devices can remove access. The temporary mode intentionally produces Supabase anonymous-access advisor warnings, while ownership and campaign-membership predicates remain enforced.
 
-**Live deployment verified 29 November 2026:** the canonical Vercel production deployment and `GET /`, `/tabletop/` and `/api/health` returned healthy HTTP responses at `main` `ceb6696`. The narrative guest preview is live; the tabletop route is an **inspection-only** public preview, not a saved or playable session. The live database still lacks tabletop session tables and the `tabletop-action` Edge Function. The [production deployment record and next release gates](docs/PRODUCTION_DEPLOYMENT_STATUS_20261129.md) distinguish these observed facts from the remaining hosted staging and production acceptance requirements.
+**Production baseline verified 29 November 2026:** the canonical Vercel production deployment and `GET /`, `/tabletop/` and `/api/health` returned healthy HTTP responses at `main` `ceb6696`. The narrative guest preview is live; the existing `/tabletop/` route remains inspection-only. The separate practice route is not a saved session. The live database still lacks tabletop session tables and the `tabletop-action` Edge Function. The [production deployment record and next release gates](docs/PRODUCTION_DEPLOYMENT_STATUS_20261129.md) distinguish these observed facts from the remaining hosted staging and production acceptance requirements.
 
 
 ## Status and evidence

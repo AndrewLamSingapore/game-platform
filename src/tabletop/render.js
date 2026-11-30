@@ -97,7 +97,7 @@ export function renderStage(doc, stage, index, onCard) {
   $(doc, 'playerToken').setAttribute('transform', `translate(${position.x} ${position.y})`);
 }
 
-export function renderSelection(doc, stage, selectedRegion, selectedCard, { live = false } = {}) {
+export function renderSelection(doc, stage, selectedRegion, selectedCard, { live = false, practice = false } = {}) {
   const state = stage.sample;
   for (const place of doc.querySelectorAll('.map-place')) {
     const region = place.dataset.region;
@@ -123,7 +123,9 @@ export function renderSelection(doc, stage, selectedRegion, selectedCard, { live
     text(doc, 'detailKicker', `${card.type} · ${card.cost} ACTION POINT`);
     text(doc, 'detailHeading', card.name);
     text(doc, 'detailText', card.description);
-    text(doc, 'detailFoot', live
+    text(doc, 'detailFoot', practice
+      ? 'Select Play selected card to apply its rule in this disposable practice adventure.'
+      : live
       ? 'Select Play selected card to ask the local rules server to validate and commit this action.'
       : 'This is a sample card. In a future live session, the server will validate its cost, ownership and prerequisites.');
   } else {
@@ -132,7 +134,9 @@ export function renderSelection(doc, stage, selectedRegion, selectedCard, { live
     text(doc, 'detailKicker', region.kind);
     text(doc, 'detailHeading', region.name);
     text(doc, 'detailText', region.description);
-    text(doc, 'detailFoot', live
+    text(doc, 'detailFoot', practice
+      ? distance === 0 ? 'Your wanderer is here.' : distance === 1 ? 'This adjacent move costs one action point. Choose Move to practice it.' : `${distance} connected paths away. Travel through adjacent regions.`
+      : live
       ? distance === 0 ? 'Your wanderer is here.' : distance === 1 ? 'This adjacent move costs one action point. Select Move to submit it.' : `${distance} connected paths away. Move through adjacent regions in sequence.`
       : distance === 0 ? 'Your wanderer is here in this sample moment.' : distance === 1 ? 'Adjacent to your sample location. A live move will cost one action point.' : `${distance} connected paths from your sample location. A live game will require each move in sequence.`);
   }

@@ -26,18 +26,25 @@ const labelError = error => ({
 })[error?.code] || `Action not committed: ${error?.code || 'service unavailable'}.`;
 
 export async function startTabletopPlay(doc, controller, { mode = 'local' } = {}) {
-  if (!['local', 'staging'].includes(mode) || !controller) throw new TypeError('Playable controller required');
+  if (!['local', 'staging', 'practice'].includes(mode) || !controller) throw new TypeError('Playable controller required');
   const staging = mode === 'staging';
-  doc.title = `Living Worlds — ${staging ? 'Staging' : 'Local'} Tabletop Playtest`;
-  el(doc, 'page-title').textContent = `The Broken Seal · ${staging ? 'Staging' : 'Local'} Playtest`;
-  doc.querySelector('.preview-indicator').textContent = staging ? 'PRIVATE STAGING · NOT PUBLIC' : 'LOCAL PLAYTEST · NOT PRODUCTION';
-  doc.querySelector('.release-note p').textContent = staging
+  const practice = mode === 'practice';
+  doc.title = practice ? 'The Broken Seal — Free Practice Adventure | Living Worlds' : `Living Worlds — ${staging ? 'Staging' : 'Local'} Tabletop Playtest`;
+  el(doc, 'page-title').textContent = practice ? 'The Broken Seal · Practice Adventure' : `The Broken Seal · ${staging ? 'Staging' : 'Local'} Playtest`;
+  doc.querySelector('.preview-indicator').textContent = practice ? 'FREE PRACTICE · NO SAVE' : staging ? 'PRIVATE STAGING · NOT PUBLIC' : 'LOCAL PLAYTEST · NOT PRODUCTION';
+  const practiceLink = doc.querySelector('.practice-link');
+  if (practiceLink) practiceLink.hidden = true;
+  doc.querySelector('.release-note p').textContent = practice
+    ? 'Play the complete original six-region adventure in this browser. Every move and card follows the deterministic Ashen Gate rules, but this is an isolated practice table: no sign-in, network game actions, cloud storage or saved campaign. Refreshing the page resets progress.'
+    : staging
     ? 'This unreleased mode uses real guest authentication and staging-only saved games. It must run against a separate commissioned Supabase project. No production data or accounts are involved.'
     : 'This is a localhost-only development game. Actions run through the original server-side rules and are stored in the local server process. No real account, Supabase project, production session or cloud database is involved. Restarting the server resets progress.';
   doc.querySelector('.chapter-nav-title .eyebrow').textContent = 'ADVENTURE COMMANDS';
-  doc.querySelector('.chapter-nav-title small').textContent = 'Every action waits for a committed server response.';
-  doc.querySelector('.hand-notice').textContent = 'Select a card, then choose Play selected card. The rules server validates the request.';
-  doc.querySelector('.tabletop-footer p:last-child').textContent = staging
+  doc.querySelector('.chapter-nav-title small').textContent = practice ? 'Make moves and play cards; nothing is sent or saved.' : 'Every action waits for a committed server response.';
+  doc.querySelector('.hand-notice').textContent = practice ? 'Select a card, then choose Play selected card. Practice rules check costs and quest requirements.' : 'Select a card, then choose Play selected card. The rules server validates the request.';
+  doc.querySelector('.tabletop-footer p:last-child').textContent = practice
+    ? 'Self-contained practice only. Reloading clears this adventure; it cannot access or change saved Living Worlds campaigns.'
+    : staging
     ? 'Staging only. Progress is saved remotely after the server commits it. Not a public release.'
     : 'Local-only gameplay fixture. Not a public release. Browser reload retains the session while this server process runs.';
 
@@ -49,7 +56,7 @@ export async function startTabletopPlay(doc, controller, { mode = 'local' } = {}
   const restartButton = makeButton(doc, 'Restart after ending', 'outline-button');
   const moveButton = makeButton(doc, 'Move to selected region', 'gold-button');
   const playButton = makeButton(doc, 'Play selected card', 'gold-button');
-  controls.replaceChildren(startButton, refreshButton, retryButton, endButton, restartButton);
+  controls.replaceChildren(...(practice ? [startButton, endButton, restartButton] : [startButton, refreshButton, retryButton, endButton, restartButton]));
   controls.classList.add('local-controls');
   doc.querySelector('.preview-actions').replaceChildren(moveButton);
   doc.querySelector('.hand-panel').append(playButton);
@@ -61,14 +68,14 @@ export async function startTabletopPlay(doc, controller, { mode = 'local' } = {}
   const state = () => controller?.state;
   const currentStage = () => state() ? {
     sample: state(), title: `Attempt ${state().attempt} · Revision ${state().revision}`,
-    story: `Last committed action: ${state().history.at(-1)?.type || 'START'} · ${state().history.at(-1)?.detail || 'The Ashen Gate'}.`,
+    story: `${practice ? 'Latest practice action' : 'Last committed action'}: ${state().history.at(-1)?.type || 'START'} · ${state().history.at(-1)?.detail || 'The Ashen Gate'}.`,
   } : DEMO_STAGES[0];
 
   function render() {
     const current = state();
     if (current) {
       renderStage(doc, currentStage(), 0, selectCard);
-      renderSelection(doc, currentStage(), selectedRegion, selectedCard, { live: true });
+      renderSelection(doc, currentStage(), selectedRegion, selectedCard, { live: true, practice });
     }
     const actionable = !!current && current.status === 'active' && !pendingUI && !controller.pending();
     startButton.disabled = !!current || pendingUI;
@@ -81,25 +88,25 @@ export async function startTabletopPlay(doc, controller, { mode = 'local' } = {}
     const selectedType = selectedCard ? cardType(selectedCard) : null;
     playButton.disabled = !actionable || !selectedType || !current.hand.includes(selectedCard) ||
       current.actionPoints < selectedType.cost;
-    startButton.textContent = current ? 'Session started' : 'Start adventure';
+    startButton.textContent = current ? practice ? 'Practice underway' : 'Session started' : practice ? 'Start practice' : 'Start adventure';
   }
 
   function selectRegion(regionId) {
     if (!Object.hasOwn(REGIONS, regionId)) return;
     selectedRegion = regionId; selectedCard = null;
     render();
-    announce(doc, `Selected ${REGIONS[regionId].name}. Choose Move to request a server-validated transition.`);
+    announce(doc, `Selected ${REGIONS[regionId].name}. ${practice ? 'Choose Move to apply the practice rules.' : 'Choose Move to request a server-validated transition.'}`);
   }
 
   function selectCard(cardId) {
     if (!state()?.hand.includes(cardId)) return;
     selectedCard = cardId;
     render();
-    announce(doc, `Selected ${cardType(cardId).name}. Choose Play selected card to submit it.`);
+    announce(doc, `Selected ${cardType(cardId).name}. ${practice ? 'Choose Play selected card to apply the practice rules.' : 'Choose Play selected card to submit it.'}`);
   }
 
   buildPreviewControls(doc, () => {}, selectRegion);
-  controls.replaceChildren(startButton, refreshButton, retryButton, endButton, restartButton);
+  controls.replaceChildren(...(practice ? [startButton, endButton, restartButton] : [startButton, refreshButton, retryButton, endButton, restartButton]));
   for (const place of doc.querySelectorAll('.map-place')) {
     place.addEventListener('click', () => selectRegion(place.dataset.region));
     place.addEventListener('keydown', event => {
@@ -110,19 +117,19 @@ export async function startTabletopPlay(doc, controller, { mode = 'local' } = {}
   async function run(task, successMessage) {
     if (pendingUI) return;
     pendingUI = true;
-    render(); announce(doc, 'Waiting for the rules server to confirm the action…');
+    render(); announce(doc, practice ? 'Applying the original practice rules…' : 'Waiting for the rules server to confirm the action…');
     try {
       const response = await task();
       if (response?.state) {
         selectedRegion = response.state.location;
         selectedCard = null;
       }
-      announce(doc, `${successMessage} · Saved revision ${response.revision}.`);
+      announce(doc, `${successMessage} · ${practice ? 'Practice step' : 'Saved revision'} ${response.revision}.`);
     } catch (error) { announce(doc, labelError(error)); }
     finally { pendingUI = false; render(); }
   }
 
-  startButton.addEventListener('click', () => run(() => controller.start(), 'Adventure started'));
+  startButton.addEventListener('click', () => run(() => controller.start(), practice ? 'Practice adventure started' : 'Adventure started'));
   refreshButton.addEventListener('click', () => run(() => controller.refresh(), 'Saved state loaded'));
   retryButton.addEventListener('click', () => run(() => controller.resolvePending(), 'Original request resolved'));
   endButton.addEventListener('click', () => run(() => controller.act({ type: 'END_TURN' }), 'Turn ended'));
@@ -134,6 +141,7 @@ export async function startTabletopPlay(doc, controller, { mode = 'local' } = {}
   else {
     render(); announce(doc, controller.state ? 'Saved adventure ready.' : staging
       ? 'Staging ready. Start adventure to create or resume your private test campaign.'
+      : practice ? 'Practice table ready. Start your adventure. Reloading clears progress.'
       : 'Local playtest ready. Start adventure to create a fixture session.');
   }
 }

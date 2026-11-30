@@ -8,7 +8,12 @@ const localPlay = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) &&
   new URLSearchParams(location.search).get('play') === 'local';
 const stagingPlay = /^living-worlds-[a-z0-9]+-andrew-lam-singapore\.vercel\.app$/i.test(location.hostname) &&
   new URLSearchParams(location.search).get('play') === 'staging';
-if (localPlay) {
+const practicePlay = /^\/tabletop\/practice\/?$/.test(location.pathname);
+if (practicePlay) {
+  // A separate, no-save browser exercise. Never imports Auth or server transport.
+  const { startPracticeAdventure } = await import('./tabletop-practice.js');
+  await startPracticeAdventure(document);
+} else if (localPlay) {
   const { startLocalPlay } = await import('./tabletop-local.js');
   await startLocalPlay(document);
 } else if (stagingPlay) {
