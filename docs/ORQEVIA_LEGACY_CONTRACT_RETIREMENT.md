@@ -7,8 +7,8 @@
 ## Applied to the Living Worlds source
 
 1. Pin the complete, generated portfolio-contract suite **3.0.0** from the owning `AndrewLamSingapore/AndrewLamSingapore` `portfolio-contracts/` source, including its six canonical schemas, generated JavaScript validator and SHA-256 manifest. The owner already published ORQEVIA titles and `source: orqevia` for new events. `source: prime` is no longer valid in this suite. The suite deliberately still accepts `source: game-platform` for existing Living Worlds event producers; this is a machine identifier, **not** the current game title.
-2. Expose `orqevia_delivery` in `/api/health` as the current configuration indicator; preserve `prime_delivery` as a deprecated, equal-valued wire alias until known consumers switch. `health_scope: configuration` remains authoritative: **true is not proof of end-to-end delivery or ORQEVIA acceptance**.
-3. Change internal direct-delivery variable names and error text to legacy-neutral language. Keep the old direct-ingress environment keys accepted; keep the existing Portal relay as the preferred, already-configured production transport. Do not point it at an invented ORQEVIA endpoint.
+2. Expose `orqevia_delivery` in `/api/health` as the canonical configuration indicator. The deprecated `prime_delivery` alias was removed after a repository-wide known-consumer search found no active consumers. `health_scope: configuration` remains authoritative: **true is not proof of end-to-end delivery or ORQEVIA acceptance**.
+3. Retire the direct predecessor event transport in the Living Worlds client. The old `PRIME_EVENT_URL`, `PRIME_BASE_URL` and `PRIME_SPINE_TOKEN` settings no longer activate delivery; the already-configured Portal relay is the sole supported dispatch path. Do not point it at an invented ORQEVIA endpoint.
 4. Keep historical recordings, audit snapshots, SQL migration identities, database rows and Git history unchanged.
 
 ## Contract inventory and retirement ownership
@@ -16,8 +16,8 @@
 | Surface | Current compatibility state | Owning action before deletion |
 | --- | --- | --- |
 | Portfolio contract suite | Living Worlds now uses the owner's **3.0.0** pinned bundle; `source: game-platform` survives for existing producers | The profile contract owner must introduce a separately versioned event-source migration, not silently edit historical payloads. Regenerate and test ORQEVIA, The Portal and all other consumers before removing the old source value. |
-| Legacy direct transport | `PRIME_EVENT_URL`, `PRIME_BASE_URL` and `PRIME_SPINE_TOKEN` are optional server-side compatibility keys, not current branding | Inventory all deployments, scheduled jobs and direct callers; establish and prove a supported ORQEVIA ingress or relay contract; dual-configure, compare acceptance and timeouts, then remove old keys in a separately tested release. |
-| Public health response | `orqevia_delivery` is canonical, `prime_delivery` is a deprecated JSON alias | Search external monitors and integration tests, migrate their field use, observe the absence of old requests through a defined window, then remove the alias after notice. |
+| Legacy direct transport | Disabled in source; only the Portal relay dispatch remains | Retain historical events and audit evidence. Verify production relay receipts; do not restore the retired direct path. |
+| Public health response | `orqevia_delivery` is canonical; the deprecated `prime_delivery` alias has been removed | Known repository consumers found: none. External monitors cannot be enumerated from repository search; notify operators of this breaking field removal. |
 | Live Supabase private publisher | `public.prime_publish_report(text,jsonb)` and `public.prime_publishers` still exist in Living Worlds' database; security advisor flags anon-executable `SECURITY DEFINER` | The historically recorded owner is The Portal's private report-publish integration (`the-portal` PR #78, September 2026). Reconcile with *current* Portal source, active report producers, grants, digest checks, schemas and retention before planning a reversible SQL/API migration. Do **not** drop, rename or revoke here. |
 | Other local historical identifiers | SQL filenames, historical evidence and compatibility telemetry/keys still carry legacy strings | Audit downstream analytics and migration consumers individually. Preserve immutable evidence even after active interfaces retire. |
 
@@ -46,4 +46,4 @@ npm test
 npm run test:brand
 ```
 
-**Release status:** Contract consumer and safe code naming refresh can be verified by source/CI. **Full legacy interface and database deletion is pending the gates above.**
+**Release status (1 December 2026):** The Living Worlds direct predecessor transport and public health alias were removed from source. Production relay receipt validation and the separate private publisher/database retirement remain pending the gates above. A repository-wide search found no known callers of the deleted health alias; outside monitoring consumers remain unverified. Historical records are preserved.
