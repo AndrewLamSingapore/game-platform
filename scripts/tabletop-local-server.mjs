@@ -20,6 +20,7 @@ function staticPath(pathname) {
       pathname === '/tabletop/practice' || pathname === '/tabletop/practice/') return 'tabletop/index.html';
   if (/^\/tabletop\/[a-z-]+\.(?:js|css)$/.test(pathname) ||
       /^\/src\/tabletop\/[a-z-]+\.js$/.test(pathname) ||
+      ['/src/character-adaptation.js','/src/character-memory.js','/src/game-systems.js'].includes(pathname) ||
       ['/supabase/functions/_shared/tabletop-rules.js', '/supabase/functions/_shared/tabletop-content.js'].includes(pathname) ||
       /^\/assets\/fonts\/[a-z0-9-]+\.woff2$/.test(pathname) ||
       pathname === '/favicon.svg') return pathname.slice(1);

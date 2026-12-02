@@ -13,6 +13,8 @@ if (practicePlay) {
   // A separate, no-save browser exercise. Never imports Auth or server transport.
   const { startPracticeAdventure } = await import('./tabletop-practice.js');
   await startPracticeAdventure(document);
+  const {mountCharacterDemo}=await import('./character-demo.js');
+  mountCharacterDemo(document);
 } else if (localPlay) {
   const { startLocalPlay } = await import('./tabletop-local.js');
   await startLocalPlay(document);
