@@ -156,3 +156,13 @@ campaign (batch 2026-10-22, zero retries, under the US$0.03 cap):
 [Shared Authority cinematic design standard](https://github.com/AndrewLamSingapore/authority-engine/blob/main/docs/CINEMATIC-STANDARD.md) · [Cinematic showcase source](https://github.com/AndrewLamSingapore/authority-engine/blob/main/src/pages/CinematicShowcase.jsx).
 
 The three illustrated opening worlds and cropped character portraits are reference implementations: [artwork](assets/worlds), [character identity mapping](experience.js), [cinematic sequence](cinematics.js), and [atmosphere styles](atmosphere.css). The [August 31 cast release](https://github.com/AndrewLamSingapore/living-worlds/pull/11) precedes the separate October 22 Higgsfield advertising artwork. The current browser-driven 7.6-second sequence uses prepared images and deterministic animation; optional provider-backed video is a separate capability and is not necessary for this sequence. Retain narrative and game-state authority independently of visual effects.
+
+<!-- portfolio-cinematic-alignment-20261202 -->
+## The wider journey — from experience to possibility
+
+Interactive narrative and browser-only tabletop practice, with saved tabletop release gates preserved. This is one chapter in Andrew Lam's wider work connecting operations experience, applied AI, scientific curiosity and ongoing cloud engineering learning.
+
+[Follow the cinematic journey](https://authority-engine-app.vercel.app/cinematic) · [Inspect operating evidence](https://authority-engine-app.vercel.app/evidence) · [Explore the complete GitHub portfolio](https://github.com/AndrewLamSingapore) · [Connect on LinkedIn](https://www.linkedin.com/in/lam-teck-sing-andrew-79886719/)
+
+Sky Tablet's Project Genesis and Authority Engine's updated cinematic journey have been merged in source; deployment and independent acceptance remain separate. Each product retains ownership of its source, data, runtime and release gates. No new private integration, commercial availability or verified outcome is implied by this narrative alignment.
+<!-- /portfolio-cinematic-alignment-20261202 -->
