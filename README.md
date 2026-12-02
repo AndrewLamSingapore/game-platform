@@ -38,6 +38,10 @@ The existing narrative game and all player data remain independent. A separate
 victory/defeat and restart. It uses the same deterministic scenario rules with
 no login, network action, persistence or access to real campaigns; **the
 server-authoritative saved Tabletop Mode is not yet publicly playable.**
+The practice action-guidance candidate previews a selected move or card using the
+same deterministic rules without committing a turn; it shows remaining action
+points or the exact rule refusal and keeps state snapshots detached. Source
+changes require separate release validation.
 
 Implemented development slices: the server-ready pure rules and original
 scenario content (P1), followed by a read-only, responsive interface preview

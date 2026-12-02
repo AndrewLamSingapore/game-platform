@@ -14,6 +14,8 @@ const labelError = error => ({
   nonadjacent_move: 'Move only to a connected adjacent region.',
   insufficient_action_points: 'Not enough action points. End the turn to continue.',
   card_not_in_hand: 'That card is no longer in your hand.',
+  unknown_card: 'Select a card in your current hand.',
+  session_finished: 'This attempt has ended. Restart to try again.',
   ward_key_prerequisite: 'Visit the Watchtower before using Quiet Geometry at the Archive.',
   no_crossing_to_resolve: 'This card is only used at an unresolved sentinel encounter.',
   resolve_crossing_first: 'Resolve the sentinel encounter before moving again.',
@@ -49,6 +51,14 @@ export async function startTabletopPlay(doc, controller, { mode = 'local' } = {}
     : 'Local-only gameplay fixture. Not a public release. Browser reload retains the session while this server process runs.';
 
   const controls = el(doc, 'stageTabs');
+  const practiceHint = practice ? doc.createElement('p') : null;
+  if (practiceHint) {
+    practiceHint.className = 'hand-notice';
+    practiceHint.setAttribute('role', 'status');
+    practiceHint.setAttribute('aria-live', 'polite');
+    practiceHint.id = 'practice-action-guidance';
+    doc.querySelector('.preview-actions').after(practiceHint);
+  }
   const startButton = makeButton(doc, 'Start adventure', 'gold-button');
   const refreshButton = makeButton(doc, 'Refresh saved state', 'outline-button');
   const retryButton = makeButton(doc, 'Retry pending action', 'outline-button');
@@ -88,6 +98,20 @@ export async function startTabletopPlay(doc, controller, { mode = 'local' } = {}
     const selectedType = selectedCard ? cardType(selectedCard) : null;
     playButton.disabled = !actionable || !selectedType || !current.hand.includes(selectedCard) ||
       current.actionPoints < selectedType.cost;
+    if (practiceHint && typeof controller.inspect === 'function') {
+      const action = selectedCard ? { type: 'PLAY_CARD', card_id: selectedCard } : { type: 'MOVE', destination: selectedRegion };
+      const chosen = selectedCard || (current && selectedRegion !== current.location);
+      if (!current) practiceHint.textContent = 'Start practice to inspect available moves and cards.';
+      else if (current.status !== 'active') practiceHint.textContent = 'This attempt has ended. Restart to try again.';
+      else if (!chosen) practiceHint.textContent = 'Select a neighboring region or a card to check the rules before committing.';
+      else {
+        const result = controller.inspect(action);
+        practiceHint.textContent = result.allowed ? `Action available · ${result.actionPointsAfter} action points remaining after this move or card.` : labelError(result);
+        if (!result.allowed) { if (selectedCard) playButton.disabled = true; else moveButton.disabled = true; }
+      }
+      moveButton.setAttribute('aria-describedby', practiceHint.id);
+      playButton.setAttribute('aria-describedby', practiceHint.id);
+    }
     startButton.textContent = current ? practice ? 'Practice underway' : 'Session started' : practice ? 'Start practice' : 'Start adventure';
   }
 

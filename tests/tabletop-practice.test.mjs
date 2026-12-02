@@ -75,3 +75,31 @@ test('local static server can serve only the public practice modules without exp
     }
   } finally { await server.close(); }
 });
+
+
+test('practice guidance previews legal and illegal actions without advancing or exposing mutable state', async () => {
+  const game = createPracticeController();
+  assert.deepEqual(game.inspect({ type: 'END_TURN' }), { allowed: false, code: 'practice_not_started' });
+  const started = await game.start();
+  const snapshot = game.state;
+  const next = DEMO_STAGES.find(stage => stage.id === 'victory').actions[0];
+  const preview = game.inspect(next);
+  assert.equal(preview.allowed, true);
+  assert.deepEqual(game.state, snapshot);
+  assert.equal(game.inspect({ type: 'MOVE', destination: 'old-archive' }).allowed, false);
+  started.state.health = 0;
+  started.state.history[0].detail = 'changed outside controller';
+  const exposed = game.state;
+  exposed.hand.length = 0;
+  assert.deepEqual(game.state, snapshot);
+  await game.act(next);
+  assert.equal(game.state.actionPoints, preview.actionPointsAfter);
+  assert.equal(game.state.day, preview.dayAfter);
+});
+test('practice guidance is scoped to the disposable controller and announced accessibly', () => {
+  const script = read('tabletop/tabletop-play.js');
+  assert.match(script, /const practiceHint = practice \? doc.createElement/);
+  assert.match(script, /practiceHint.setAttribute\('aria-live', 'polite'\)/);
+  assert.match(script, /controller.inspect\(action\)/);
+  assert.match(script, /playButton.disabled = true/);
+});
