@@ -168,4 +168,6 @@ export async function verifyP4EAuthEdge({ url, publicKey, secretKey, pass = cons
   assert.ok(!Object.hasOwn(blocked.data, 'state'));
   pass('PASS P4E Edge rejects untrusted-origin requests without private data');
   assert.equal(initial.revision, 0);
+  const {verifyCharacterGoTrue}=await import('./character-gotrue-verification.mjs');
+  await verifyCharacterGoTrue({url,publicKey,admin,owner,visitor,spectator,campaignId:service.campaignId,signed});
 }
