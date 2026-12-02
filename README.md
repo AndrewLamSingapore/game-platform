@@ -8,6 +8,18 @@ An independent working prototype of an AI-assisted persistent role-playing platf
 
 This product implements Shared Design Language v1 concepts independently. It owns its runtime, database, secrets and deployment. Optional portfolio event exchange and public navigation connect it to the wider work without transferring game authority.
 
+## How it works — public engine and evidence
+
+**Narrative RPG and tabletop practice — campaign memory design, deterministic game rules and bounded creative assistance.**
+
+**Decision/data flow:** Player choice → action envelope and policy → bounded reasoning or deterministic rules → state update → verification and narrative; browser tabletop practice is separate.
+
+**Inspect the implementation:** [Architecture](#architecture), [verification](#reproducible-verification-and-remaining-gates), [fresh installation](docs/FRESH_INSTALL.md).
+
+**Reproduce and understand the limits:** Use a disposable campaign. Guest continuity is browser-bound; original tabletop board is read-only; separate browser practice is unsaved. Hosted saved tabletop and competitive workers are not established.
+
+[Public CI history](https://github.com/AndrewLamSingapore/living-worlds/actions). Source, automated checks, live deployment and independently verified outcomes are separate. Public logic is inspectable; private records, credentials and runtime contents remain protected. AI-assisted development is not a claim of unaided authorship.
+
 ## Start here
 
 | You want to… | Go to |
