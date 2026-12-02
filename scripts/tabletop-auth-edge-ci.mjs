@@ -29,7 +29,7 @@ const formatStatus = source => {
     const match = /^([A-Z_]+)=(?:"([^"]*)"|'([^']*)'|([^\s]+))$/.exec(line.trim());
     if (match) env[match[1]] = match[2] ?? match[3] ?? match[4];
   }
-  return { url: env.API_URL, publicKey: env.ANON_KEY, secretKey: env.SERVICE_ROLE_KEY };
+  return { url: env.API_URL, publicKey: env.ANON_KEY, secretKey: env.SERVICE_ROLE_KEY, dbUrl: env.DB_URL };
 };
 let functionRunner = null;
 let started = false;
@@ -52,7 +52,7 @@ try {
   assert.match(run(['functions', 'serve', '--help']), /--workdir/);
   started = true; // even a partial start requires the same narrowly-scoped stop
   run(['start', '--workdir', stage], 15 * 60000);
-  const { url, publicKey, secretKey } = formatStatus(run(['status', '-o', 'env', '--workdir', stage]));
+  const { url, publicKey, secretKey, dbUrl } = formatStatus(run(['status', '-o', 'env', '--workdir', stage]));
   verifyP4ELocalTarget(url, publicKey, secretKey);
 
   // Edge imports are the repository's genuine Deno entrypoint and shared rules.
@@ -78,7 +78,12 @@ try {
     await delay(800);
   }
   if (!healthy) throw new Error('Local Edge readiness timed out: ' + redact(servingOutput));
-  await verifyP4EAuthEdge({ url, publicKey, secretKey });
+  // Only the DB_URL emitted by this newly started, task-owned CLI workspace.
+  const db=new URL(dbUrl);
+  assert.ok(['postgres:','postgresql:'].includes(db.protocol)&&db.hostname==='127.0.0.1'&&db.port&&db.pathname==='/postgres'&&db.username==='postgres'&&!db.search&&!db.hash,'local disposable DB target required');
+  const pgEnv=Object.fromEntries(Object.entries(cleanEnv).filter(([k])=>!k.startsWith('PG')));
+  const sql=statement=>execFileSync('psql',['-X','-qAt','-v','ON_ERROR_STOP=1',dbUrl],{input:statement,encoding:'utf8',env:pgEnv,timeout:15000,stdio:['pipe','pipe','pipe']}).trim();
+  await verifyP4EAuthEdge({ url, publicKey, secretKey, sql });
   console.log('PASS P4E complete real local GoTrue/PostgREST/Edge integration');
   await verifyP4GBrowserAuthEdge({ url, publicKey, secretKey });
   console.log('PASS P4G complete joined Chromium/GoTrue/PostgREST/Edge/PostgreSQL gate');
