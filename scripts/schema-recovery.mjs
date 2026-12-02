@@ -7,6 +7,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { stageFreshDatabase } from './stage-fresh-database.mjs';
 import { verifyTabletopPostgres, verifyTabletopPostgresRestore } from './tabletop-postgres-verification.mjs';
+import { verifyCharacterMemoryPostgres, verifyCharacterMemoryRestore } from './character-memory-postgres.mjs';
 import { fileURLToPath } from 'node:url';
 
 const commissioning = process.argv.includes('--commissioning');
@@ -292,6 +293,8 @@ try {
   const tabletopFixture = await verifyTabletopPostgres({ database: 'candidate', owner, outsider, campaign,
     sql, parallelSql, rejects, pass });
 
+  const characterFixture = await verifyCharacterMemoryPostgres({ database: 'candidate', campaign, owner, sql, parallelSql, rejects, pass });
+
   prepare('ambiguous'); apply('ambiguous', '0001_game_platform_v1.sql');
   sql('ambiguous', 'alter table public.campaigns add column title text;');
   rejects('ambiguous', migrationText(repair), /Ambiguous game schema/);
@@ -306,6 +309,8 @@ try {
   assert.equal(fingerprint('recovered'), saved);
   assert.equal(sql('recovered', `${identity(outsider)} select count(*) from public.campaigns;`), '0');
   verifyTabletopPostgresRestore({ sql, database: 'recovered', fixture: tabletopFixture });
+  verifyCharacterMemoryRestore({ sql, database: 'recovered', fixture: characterFixture });
+  pass('character memory receipts and relationship projection survive backup restore');
   pass('tabletop receipts, private state and member RLS survive backup restore');
   pass('backup restores to independent empty database with state and RLS retained', `${dump.length} bytes of synthetic fixture backup`);
   if (commissioning) {
