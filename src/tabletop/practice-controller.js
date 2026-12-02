@@ -8,7 +8,7 @@ import { applyTabletopAction, createTabletopState } from '../../supabase/functio
 export function createPracticeController() {
   let snapshot = null;
   let sessionId = null;
-  const reply = event => ({ session_id: sessionId, revision: snapshot.revision, state: snapshot, event });
+  const reply = event => ({ session_id: sessionId, revision: snapshot.revision, state: structuredClone(snapshot), event: structuredClone(event) });
 
   return {
     start() {
@@ -31,9 +31,17 @@ export function createPracticeController() {
         return Promise.reject(error);
       }
     },
+    /** Non-mutating preview of one action; the exact same rule engine adjudicates actual play. */
+    inspect(action) {
+      if (!snapshot) return { allowed: false, code: 'practice_not_started' };
+      try {
+        const result = applyTabletopAction(snapshot, { ...action, expected_revision: snapshot.revision });
+        return { allowed: true, actionPointsAfter: result.state.actionPoints, dayAfter: result.state.day };
+      } catch (error) { return { allowed: false, code: error?.code || 'invalid_action' }; }
+    },
     pending: () => null,
     resolvePending: () => Promise.reject(Object.assign(new Error('no_pending_request'), { code: 'no_pending_request' })),
-    get state() { return snapshot; },
+    get state() { return snapshot ? structuredClone(snapshot) : null; },
     get sessionId() { return sessionId; },
   };
 }
