@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {projectCharacterMemory} from '../src/character-memory.js';
+import {verifyCharacterAuthorization} from './character-memory-auth-postgres.mjs';
 const lit=v=>"'"+String(v).replaceAll("'","''")+"'";
 const json=v=>lit(JSON.stringify(v))+'::jsonb';
 const call=(campaign,rev,request,projection=projectCharacterMemory(request))=>'select character_memory_candidate.append_projection('+[lit(campaign)+'::uuid',rev,json(request),json(projection)].join(',')+');';
@@ -27,11 +28,13 @@ export async function verifyCharacterMemoryPostgres({database,campaign,owner,sql
  rejects(database,'set local role anon; select * from character_memory_candidate.receipts;',/permission denied/);
  assert.equal(sql(database,'select count(*) from character_memory_candidate.receipts;'),'2');
  pass('character memory candidate: atomic projection, ordered turns, exact replay and private ledger');
- return {firstCall,first,winner,campaign};
+ const authorized=await verifyCharacterAuthorization({database,campaign,owner,sql,parallelSql,rejects,pass,make,winner});
+ return {firstCall,first,winner:authorized.receipt,campaign,authorized};
 }
 export function verifyCharacterMemoryRestore({sql,database,fixture}){
  if(database!=='recovered')throw Error('disposable restore required');
  assert.deepEqual(JSON.parse(sql(database,fixture.firstCall)),fixture.first);
  assert.deepEqual(JSON.parse(sql(database,'select relationships from character_memory_candidate.streams where campaign_id='+lit(fixture.campaign)+'::uuid;')),fixture.winner.relationships);
- assert.equal(sql(database,'select count(*) from character_memory_candidate.receipts;'),'2');
+ assert.equal(sql(database,'select count(*) from character_memory_candidate.receipts;'),'3');
+ assert.equal(sql(database,'select count(*) from character_memory_candidate.authorized_receipts;'),'1');
 }
