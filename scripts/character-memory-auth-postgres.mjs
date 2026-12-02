@@ -12,7 +12,7 @@ export async function verifyCharacterAuthorization({database,campaign,owner,sql,
  const spectator='10000000-0000-0000-0000-000000000003';
  const input=make('authorized-a',3,winner.relationships);
  exec('insert into character_memory_candidate.outcome_sources values ('+[uuid(campaign),lit('authorized-a'),lit('source-1'),json(input)].join(',')+');');
- const invoke=async(name,args)=>JSON.parse(await parallelSql(database,'select character_memory_candidate.'+name+'('+args.join(',')+');'));
+ const invoke=async(name,args)=>{const value=await parallelSql(database,'select character_memory_candidate.'+name+'('+args.join(',')+');');return value?JSON.parse(value):null;};
  const load=a=>invoke('load_authorized',[uuid(a.actorId),uuid(a.campaignId),lit(a.outcomeId),uuid(a.requestId)]);
  const commit=a=>invoke('commit_authorized',[uuid(a.actorId),uuid(a.campaignId),lit(a.outcomeId),uuid(a.requestId),a.expectedRevision,lit(a.sourceRevision),json(a.input),json(a.result)]);
  const service=(append=commit)=>createCharacterMemoryService({authenticate:async token=>token==='owner-fixture'?{id:owner}:token==='spectator-fixture'?{id:spectator}:null,loadAuthorizedOutcome:load,appendAuthorizedProjection:append});
