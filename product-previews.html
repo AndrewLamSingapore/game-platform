@@ -49,15 +49,27 @@
     footer{margin-top:50px;border-top:1px solid #ffffff27;padding-top:20px;color:var(--muted)}
     @media(max-width:760px){.grid,.tabletop{grid-template-columns:1fr}.tabletop{padding:16px}}
     @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+  /* V4: world discovery before technical detail, using existing original artwork. */
+    .preview-premiere{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;min-height:clamp(490px,72svh,740px);padding:clamp(28px,6vw,70px);margin-top:20px;border-radius:22px;border:1px solid #dbbb8166;background:#080d12}
+    .preview-premiere::before{content:"";position:absolute;inset:0;z-index:-2;background:url('/assets/worlds/ashen-gate-cast.webp') 65% center/cover no-repeat}
+    .preview-premiere::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#080d12fa 0%,#080d12db 38%,#080d1233 100%),linear-gradient(0deg,#080d12,transparent 70%)}
+    .preview-premiere h1{font-size:clamp(3rem,8vw,6.8rem);line-height:.98;max-width:13ch;color:#f2f0e9;margin:12px 0 20px}
+    .preview-premiere .lead{color:#f2f0e9;max-width:45ch}
+    .preview-actions{display:flex;align-items:center;flex-wrap:wrap;gap:14px;margin-top:16px}
+    .preview-actions a{display:inline-flex;align-items:center;min-height:52px}
+    .preview-secondary{color:#f2f0e9;text-decoration:underline}
+    .preview-note{font-size:.83rem;color:#e5e2d7;margin-top:20px}
+    #worlds-heading{font-size:clamp(2rem,5vw,3.8rem);letter-spacing:-.045em;scroll-margin-top:24px}
+    @media(max-width:760px){.preview-premiere{min-height:510px;padding:24px 20px}.preview-premiere::after{background:linear-gradient(0deg,#080d12 0%,#080d12ec 35%,#080d12af 70%,#080d1244 100%)}.preview-premiere h1{font-size:clamp(2.8rem,11vw,4.4rem)}}
   </style>
   <link rel="stylesheet" href="/public-refresh.css">
 </head>
 <body>
   <main>
     <header><a class="brand" href="/" aria-label="Living Worlds home">✦ LIVING WORLDS</a></header>
-    <p class="eyebrow">Original worlds · Persistent choices · Living characters</p>
-    <h1>A world that remembers your choices.</h1>
-    <p class="lead">Step into an original Living Worlds story. Meet its characters, make consequential decisions and return to a campaign that remembers what happened.</p>
+    <section class="preview-premiere" aria-labelledby="preview-title"><p class="eyebrow">Original worlds · Persistent choices · Living characters</p>
+    <h1 id="preview-title">A world that remembers your choices.</h1>
+    <p class="lead">Step into an original Living Worlds story. Meet its characters, make consequential decisions and return to a campaign that remembers what happened.</p><div class="preview-actions"><a class="cta" href="/">Enter the guest adventure</a><a class="preview-secondary" href="#worlds-heading">Meet the worlds ↓</a></div><p class="preview-note">Illustrated concept artwork · Actual guest preview available</p></section>
     <div class="notice" role="note"><strong>Live today:</strong> The narrative RPG is an experimental public guest preview; guest continuity remains browser-bound. The saved, server-backed tabletop mode is not yet publicly playable. A separate <a href="/tabletop/practice">browser-only practice adventure</a> lets you try the original rules without an account or saved campaign. <a href="https://github.com/AndrewLamSingapore/living-worlds/blob/main/docs/PRODUCTION_DEPLOYMENT_STATUS_20261129.md">Read the deployment status and release gates</a>.</div>
 
     <section aria-labelledby="worlds-heading">
