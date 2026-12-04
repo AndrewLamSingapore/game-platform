@@ -73,7 +73,16 @@ export function createSavedPracticeController(storage) {
       if (actions.length >= LIMIT) return { allowed: false, code: 'local_save_full' };
       try {
         const result = applyTabletopAction(snapshot, { ...cleanAction(action), expected_revision: snapshot.revision });
-        return { allowed: true, actionPointsAfter: result.state.actionPoints, dayAfter: result.state.day };
+        return {
+          allowed: true, actionPointsAfter: result.state.actionPoints, dayAfter: result.state.day,
+          consequence: {
+            healthDelta: result.state.health - snapshot.health,
+            newlyAchievedObjectives: Object.keys(result.state.objectives).filter(key => result.state.objectives[key] && !snapshot.objectives[key]),
+            guardPending: result.state.events.guardPending,
+            statusAfter: result.state.status,
+            outcomeAfter: result.state.outcome
+          }
+        };
       } catch (error) { return { allowed: false, code: error?.code || 'invalid_action' }; }
     },
     clear() {
