@@ -32,12 +32,13 @@ export function validateTabletopRequest(body) {
     if (!keysExactly(body, ['operation', 'session_id', 'client_request_id', 'expected_revision', 'action']) ||
         !uuid(body.session_id) || !uuid(body.client_request_id) ||
         !safeInteger(body.expected_revision) || !isRecord(body.action)) error('invalid_request');
-    const allowed = {
+    const actions = {
       MOVE: ['type', 'destination'],
       PLAY_CARD: ['type', 'card_id'],
       END_TURN: ['type'],
       RESTART: ['type'],
-    }[body.action.type];
+    };
+    const allowed = typeof body.action.type === 'string' && Object.hasOwn(actions, body.action.type) ? actions[body.action.type] : null;
     if (!allowed || !keysExactly(body.action, allowed)) error('invalid_action');
     if (body.action.type === 'MOVE' && typeof body.action.destination !== 'string' ||
         body.action.type === 'PLAY_CARD' && typeof body.action.card_id !== 'string') error('invalid_action');
@@ -124,6 +125,33 @@ export async function executeTabletopRequest(body, actorId, rpc) {
   return committed;
 }
 
+// Limit actual UTF-8 bytes, not the decoded character count or a claimed header.
+const MAX_REQUEST_BYTES = 8192;
+async function readBoundedBody(request) {
+  if (!request.body) return '';
+  const reader = request.body.getReader();
+  const decoder = new TextDecoder('utf-8', { fatal: true });
+  let bytes = 0, text = '', complete = false;
+  try {
+    for (;;) {
+      const { value, done } = await reader.read();
+      if (done) {
+        complete = true;
+        return text + decoder.decode();
+      }
+      bytes += value.byteLength;
+      if (bytes > MAX_REQUEST_BYTES) error('payload_too_large', 413);
+      text += decoder.decode(value, { stream: true });
+    }
+  } catch (cause) {
+    if (cause instanceof TabletopServiceError) throw cause;
+    error('invalid_json', 400);
+  } finally {
+    if (!complete) void reader.cancel().catch(() => {});
+    reader.releaseLock();
+  }
+}
+
 /** Injectable HTTP boundary; create the Supabase clients only in the Edge entry. */
 export function createTabletopHttpHandler({ authenticate, rpc, allowedOrigin }) {
   if (typeof authenticate !== 'function' || typeof rpc !== 'function') throw new TypeError('server dependencies required');
@@ -146,8 +174,7 @@ export function createTabletopHttpHandler({ authenticate, rpc, allowedOrigin }) 
     try {
       const userId = await authenticate(bearer[1]);
       if (!uuid(userId)) return reply({ error: 'not_authenticated' }, 401);
-      const content = await request.text();
-      if (content.length > 8192) return reply({ error: 'payload_too_large' }, 413);
+      const content = await readBoundedBody(request);
       let body;
       try { body = JSON.parse(content); } catch { return reply({ error: 'invalid_json' }, 400); }
       const data = await executeTabletopRequest(body, userId, rpc);
