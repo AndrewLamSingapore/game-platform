@@ -74,6 +74,19 @@ try {
     assert.equal(await page.getByRole('button', { name: 'Start adventure' }).count(), 0);
     assert.match(await page.locator('.preview-indicator').innerText(), /INTERFACE PREVIEW/i);
     console.log('PASS P4F uncommissioned staging remains a read-only sample');
+    assert.equal(await page.locator('#characterDemo').count(),0);
+    const before=fixture.statistics().events;
+    await page.goto(new URL('/tabletop/practice',fixture.url).href);
+    const demo=page.locator('#characterDemo');
+    await demo.getByRole('heading',{name:'What characters remember'}).waitFor();
+    assert.match(await demo.getByRole('status').textContent(),/Intent: patrol · Trust: 0/);
+    await demo.locator('select').selectOption('aid');
+    assert.match(await demo.getByRole('status').textContent(),/Intent: assist · Trust: 3/);
+    assert.match(await demo.getByRole('status').textContent(),/Absent merchantIntent: trade · Trust: 0No witnessed memory/);
+    await demo.getByRole('button',{name:'Reset example'}).click();
+    assert.match(await demo.getByRole('status').textContent(),/Intent: patrol · Trust: 0/);
+    assert.equal(fixture.statistics().events,before);
+    console.log('PASS fictional character example remains separate from saved gameplay');
   });
 
   for (const width of [390, 320]) {

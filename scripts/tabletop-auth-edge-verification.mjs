@@ -26,7 +26,7 @@ const createStorage = () => {
     removeItem: k => map.delete(k) };
 };
 
-export async function verifyP4EAuthEdge({ url, publicKey, secretKey, pass = console.log }) {
+export async function verifyP4EAuthEdge({ url, publicKey, secretKey, sql, pass = console.log }) {
   verifyP4ELocalTarget(url, publicKey, secretKey);
   const owner = createClient(url, publicKey, clientOptions);
   const visitor = createClient(url, publicKey, clientOptions);
@@ -168,4 +168,6 @@ export async function verifyP4EAuthEdge({ url, publicKey, secretKey, pass = cons
   assert.ok(!Object.hasOwn(blocked.data, 'state'));
   pass('PASS P4E Edge rejects untrusted-origin requests without private data');
   assert.equal(initial.revision, 0);
+  const {verifyCharacterGoTrue}=await import('./character-gotrue-verification.mjs');
+  await verifyCharacterGoTrue({url,publicKey,sql,campaignId:service.campaignId,signed});
 }
