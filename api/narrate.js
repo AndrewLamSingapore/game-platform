@@ -154,6 +154,8 @@ export default async function handler(req, res) {
   const lastAction = clean(context?.player_action);
   const serializedContext = JSON.stringify(context).slice(0, 12000);
   const prompt = `You are the AI GM for a persistent tabletop RPG. Continue the story forward from the player's selected action. Preserve canon, named characters, location, world time, NPC motivations, quests, factions, combat and checks. The selected action must cause a concrete visible consequence. Never reset or replay the previous scene. Return a vivid new situation and exactly three materially different next actions grounded in that new situation. Never reuse or lightly paraphrase a previous choice or the selected action. Previous choices: ${JSON.stringify(previousChoices)}. Selected action: ${JSON.stringify(lastAction)}. Progression: ${JSON.stringify(state.story_progression || {})}. Keep narrative <=900 characters. Each choice begins with an action verb. Campaign context: ${serializedContext}`;
+  // Explicit operator policy takes precedence over any ambient gateway credentials.
+  if (process.env.GAME_INTELLIGENCE_MODE === 'local-only') return finish(deterministicFallback(context, 'operator_local_only'));
   const token = process.env.AI_GATEWAY_API_KEY || process.env.VERCEL_OIDC_TOKEN;
   if (!token) return finish(deterministicFallback(context, 'gateway_auth_unavailable'));
 
