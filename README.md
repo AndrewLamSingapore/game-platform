@@ -12,6 +12,10 @@ This product implements Shared Design Language v1 concepts independently. It own
 
 The existing no-save practice remains unchanged. An explicit [device-local practice mode](https://living-worlds-andrew-lam-singapore.vercel.app/tabletop/practice?save=local) records a bounded journal of validated actions and reconstructs game state using the owning deterministic rules. No model inference, account, hosted game API or database is required. This is a device-only teaching adventure, not a server-authoritative campaign or competitive record. Use one tab; clearing browser storage or explicitly clearing the journal deletes progress. The journal allows 256 actions and rejects malformed or incompatible data rather than silently restoring it. Run `npm run dev:tabletop` and open `http://127.0.0.1:8766/tabletop/practice?save=local`; verify with `node --test tests/tabletop-saved-practice.test.mjs`. Source and deployment acceptance remain separate.
 
+## Operator-controlled local-only intelligence
+
+Set `GAME_INTELLIGENCE_MODE=local-only` for independent installations. Authenticated campaign narration uses the existing deterministic fallback even if provider credentials are present; video generation and external video polling are disabled. Already completed cinematic jobs remain readable. Authentication, membership, quota and persistence checks remain mandatory. The hosted campaign still needs its configured database and authentication backend; the device-local tabletop mode is separate and needs neither. This policy does not claim model-equivalent narrative quality. The existing gateway integration is retained when the mode is unset, and no production environment setting has been changed. Verify with `node --test tests/turn-response.test.mjs`.
+
 ## Public verification pathway
 
 [Portfolio public Trust Centre](https://authority-engine-app.vercel.app/about#trust) · [Dated public browser audit history](https://github.com/AndrewLamSingapore/authority-engine/actions/workflows/live-public-browser-evidence.yml) · [Ecosystem evidence profile](https://github.com/AndrewLamSingapore).
