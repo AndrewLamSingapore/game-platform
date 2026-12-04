@@ -15,7 +15,13 @@ function fallbackChoices(state, previousChoices, lastAction) {
   ];
   const candidates = [...sets[beat % sets.length], ...sets[(beat + 1) % sets.length], ...sets[(beat + 2) % sets.length]];
   const forbidden = new Set([...previousChoices, lastAction].map(norm).filter(Boolean));
-  return candidates.filter(choice => !forbidden.has(norm(choice))).slice(0, 3);
+  const choices = [...new Set(candidates)].filter(choice => !forbidden.has(norm(choice))).slice(0, 3);
+  // Preserve the three-distinct-choice contract even after repeated encounters.
+  for (let i = 1; choices.length < 3; i++) {
+    const candidate = `Investigate a new consequence at ${place} (lead ${i})`;
+    if (!forbidden.has(norm(candidate)) && !choices.some(choice => norm(choice) === norm(candidate))) choices.push(candidate);
+  }
+  return choices;
 }
 
 export function deterministicFallback(context = {}, reason = 'gateway_unavailable') {
