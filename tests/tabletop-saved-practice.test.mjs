@@ -47,3 +47,29 @@ test('malformed or illegal journals fail closed; no arbitrary snapshot restore',
     assert.equal(game.state, null);
   }
 });
+
+
+test('saved practice consequence previews match committed rules and never change journal', async () => {
+  const store = storage(), game = createSavedPracticeController(store);
+  await game.start();
+  for (const action of DEMO_STAGES.find(stage => stage.id === 'victory').actions) {
+    const before = game.state, raw = store.getItem(SAVE_KEY);
+    const preview = game.inspect(action);
+    assert.equal(preview.allowed, true);
+    assert.deepEqual(game.state, before);
+    assert.equal(store.getItem(SAVE_KEY), raw);
+    await game.act(action);
+    const after = game.state;
+    assert.equal(preview.actionPointsAfter, after.actionPoints);
+    assert.equal(preview.dayAfter, after.day);
+    assert.deepEqual(preview.consequence, {
+      healthDelta: after.health - before.health,
+      newlyAchievedObjectives: Object.keys(after.objectives).filter(key => after.objectives[key] && !before.objectives[key]),
+      guardPending: after.events.guardPending,
+      statusAfter: after.status,
+      outcomeAfter: after.outcome
+    });
+    assert.deepEqual(replayLocalJournal(store.getItem(SAVE_KEY)).state, after);
+  }
+  assert.equal(game.state.status, 'won');
+});
