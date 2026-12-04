@@ -4,6 +4,7 @@ import { consumeEvents,encodeEvent,partialNarrative } from '../supabase/function
 import { requestTurn } from '../src/turn-client.js';
 import { gameBackend } from '../lib/game-backend.js';
 import narrate from '../api/narrate.js';
+import cinematic from '../api/cinematic.js';
 const bodyFrom=pieces=>new ReadableStream({start(c){for(const p of pieces)c.enqueue(new TextEncoder().encode(p));c.close();}});
 test('SSE handles split UTF-8, escaped JSON, comments and missing terminal results',async()=>{
  const bytes=new TextEncoder().encode(encodeEvent('narrative',{text:'奥启维亚 “hello”'}));
@@ -32,24 +33,23 @@ test('narration quota denies before provider invocation and storage errors fail 
  const res=fakeRes();await narrate({method:'POST',headers:{authorization:'Bearer fixture'},body:{campaign_id:'fixture'}},res);assert.equal(res.statusCode,quota==='offline'?503:429);assert.equal(calls.length,3);}}
  finally{global.fetch=original;}
 });
-test('real narration handler streams provider deltas, then validates the completed object',async()=>{
+test('actual narration endpoint produces a deterministic terminal result even with ambient credentials',async()=>{
  const original=global.fetch,previous=process.env.AI_GATEWAY_API_KEY;process.env.AI_GATEWAY_API_KEY='fixture';
- const generated={narrative:'A witness opens the gate.',choices:['Follow the new trail','Question the witness','Protect the exposed route'],quest:null,faction_updates:[],npc_updates:[]};
- try{global.fetch=async(url,options)=>{if(url.includes('/auth/'))return Response.json({id:'fixture'});if(url.includes('campaign_members'))return Response.json([{role:'OWNER'}]);if(url.includes('admit_game_narration'))return Response.json(true);assert.equal(JSON.parse(options.body).stream,true);assert.equal(JSON.parse(options.body).reasoning.effort,'none');
- const full=JSON.stringify(generated);return new Response(bodyFrom([encodeEvent('response.output_text.delta',{type:'response.output_text.delta',delta:full.slice(0,28)}),encodeEvent('response.output_text.delta',{type:'response.output_text.delta',delta:full.slice(28)}),encodeEvent('response.completed',{type:'response.completed',response:{model:'fixture'}})]),{headers:{'content-type':'text/event-stream'}});};
- const res=fakeRes();await narrate({method:'POST',headers:{authorization:'Bearer fixture',accept:'text/event-stream'},body:{campaign_id:'fixture',context:{}}},res);
- const events=[];await consumeEvents(bodyFrom(res.chunks),(e,d)=>events.push([e,d]));assert.equal(events[0][0],'narrative');assert.equal(events.at(-1)[0],'result');assert.equal(events.at(-1)[1].narrative,generated.narrative);assert.ok(res.ended);
- }finally{global.fetch=original;if(previous===undefined)delete process.env.AI_GATEWAY_API_KEY;else process.env.AI_GATEWAY_API_KEY=previous;}
-});
-
-
-test('local-only narration policy ignores ambient provider credentials but retains admission',async()=>{
- const original=global.fetch;const oldMode=process.env.GAME_INTELLIGENCE_MODE;const oldToken=process.env.AI_GATEWAY_API_KEY;
- process.env.GAME_INTELLIGENCE_MODE='local-only';process.env.AI_GATEWAY_API_KEY='fixture-only';
  const calls=[];
  try {
-  global.fetch=async(url)=>{calls.push(url);if(url.includes('/auth/'))return Response.json({id:'fixture'});if(url.includes('campaign_members'))return Response.json([{role:'OWNER'}]);if(url.includes('admit_game_narration'))return Response.json(true);throw Error('External model call forbidden');};
-  const res=fakeRes();await narrate({method:'POST',headers:{authorization:'Bearer fixture'},body:{campaign_id:'fixture',context:{player_action:'Open the gate'}}},res);
-  assert.equal(res.statusCode,200);assert.equal(res.body.generation.mode,'deterministic_fallback');assert.equal(res.body.generation.reason,'operator_local_only');assert.equal(res.body.choices.length,3);assert.equal(calls.length,3);
- } finally {global.fetch=original;if(oldMode===undefined)delete process.env.GAME_INTELLIGENCE_MODE;else process.env.GAME_INTELLIGENCE_MODE=oldMode;if(oldToken===undefined)delete process.env.AI_GATEWAY_API_KEY;else process.env.AI_GATEWAY_API_KEY=oldToken;}
+  global.fetch=async(url)=>{calls.push(url);if(url.includes('/auth/'))return Response.json({id:'fixture'});if(url.includes('campaign_members'))return Response.json([{role:'OWNER'}]);if(url.includes('admit_game_narration'))return Response.json(true);throw Error('External inference prohibited');};
+  const res=fakeRes();await narrate({method:'POST',headers:{authorization:'Bearer fixture',accept:'text/event-stream'},body:{campaign_id:'fixture',context:{player_action:'Open the gate'}}},res);
+  const events=[];await consumeEvents(bodyFrom(res.chunks),(e,d)=>events.push([e,d]));
+  assert.equal(events.length,1);assert.equal(events[0][0],'result');assert.equal(events[0][1].generation.reason,'local_rules');assert.equal(events[0][1].choices.length,3);assert.equal(calls.length,3);assert.ok(res.ended);
+ }finally{global.fetch=original;if(previous===undefined)delete process.env.AI_GATEWAY_API_KEY;else process.env.AI_GATEWAY_API_KEY=previous;}
+});
+test('legacy video endpoint cannot start or poll provider operations',async()=>{
+ const original=global.fetch,calls=[];
+ try {
+  global.fetch=async(url)=>{calls.push(url);if(url.includes('/auth/'))return Response.json({id:'fixture'});if(url.includes('/rest/v1/cinematic_jobs'))return Response.json([{id:'fixture',status:'QUEUED'}]);throw Error('Provider transport forbidden');};
+  const start=fakeRes();await cinematic({method:'POST',headers:{authorization:'Bearer fixture'},body:{action:'start'}},start);
+  assert.equal(start.statusCode,410);assert.equal(start.body.mode,'browser_prepared');
+  const status=fakeRes();await cinematic({method:'POST',headers:{authorization:'Bearer fixture'},body:{action:'status',job_id:'00000000-0000-0000-0000-000000000000'}},status);
+  assert.equal(status.statusCode,200);assert.equal(status.body.job.output_url,null);assert.equal(calls.length,3);
+ }finally{global.fetch=original;}
 });
