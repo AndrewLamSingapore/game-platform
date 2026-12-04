@@ -11,8 +11,13 @@ const stagingPlay = /^living-worlds-[a-z0-9]+-andrew-lam-singapore\.vercel\.app$
 const practicePlay = /^\/tabletop\/practice\/?$/.test(location.pathname);
 if (practicePlay) {
   // A separate, no-save browser exercise. Never imports Auth or server transport.
-  const { startPracticeAdventure } = await import('./tabletop-practice.js');
-  await startPracticeAdventure(document);
+  if (new URLSearchParams(location.search).get('save') === 'local') {
+    const { startSavedPracticeAdventure } = await import('./tabletop-saved-practice.js');
+    await startSavedPracticeAdventure(document);
+  } else {
+    const { startPracticeAdventure } = await import('./tabletop-practice.js');
+    await startPracticeAdventure(document);
+  }
   const {mountCharacterDemo}=await import('./character-demo.js');
   mountCharacterDemo(document);
 } else if (localPlay) {
