@@ -112,6 +112,15 @@ export async function startTabletopPlay(doc, controller, { mode = 'local', saveO
       else {
         const result = controller.inspect(action);
         practiceHint.textContent = result.allowed ? `Action available · ${result.actionPointsAfter} action points remaining after this move or card.` : labelError(result);
+        if (result.allowed && result.consequence) {
+          const effect = result.consequence;
+          const details = [];
+          if (effect.healthDelta) details.push('Health change: ' + (effect.healthDelta > 0 ? '+' : '') + effect.healthDelta);
+          if (effect.newlyAchievedObjectives.length) details.push('New objectives: ' + effect.newlyAchievedObjectives.join(', '));
+          if (effect.guardPending) details.push('Sentinel encounter remains unresolved');
+          if (effect.statusAfter !== 'active') details.push('Attempt would end: ' + effect.statusAfter);
+          if (details.length) practiceHint.textContent += ' · ' + details.join(' · ') + '. Preview only.';
+        }
         if (!result.allowed) { if (selectedCard) playButton.disabled = true; else moveButton.disabled = true; }
       }
       moveButton.setAttribute('aria-describedby', practiceHint.id);
