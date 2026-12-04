@@ -8,6 +8,10 @@ An independent working prototype of an AI-assisted persistent role-playing platf
 
 This product implements Shared Design Language v1 concepts independently. It owns its runtime, database, secrets and deployment. Optional portfolio event exchange and public navigation connect it to the wider work without transferring game authority.
 
+## Independent device-local tabletop practice
+
+The existing no-save practice remains unchanged. An explicit [device-local practice mode](https://living-worlds-andrew-lam-singapore.vercel.app/tabletop/practice?save=local) records a bounded journal of validated actions and reconstructs game state using the owning deterministic rules. No model inference, account, hosted game API or database is required. This is a device-only teaching adventure, not a server-authoritative campaign or competitive record. Use one tab; clearing browser storage or explicitly clearing the journal deletes progress. The journal allows 256 actions and rejects malformed or incompatible data rather than silently restoring it. Run `npm run dev:tabletop` and open `http://127.0.0.1:8766/tabletop/practice?save=local`; verify with `node --test tests/tabletop-saved-practice.test.mjs`. Source and deployment acceptance remain separate.
+
 ## Public verification pathway
 
 [Portfolio public Trust Centre](https://authority-engine-app.vercel.app/about#trust) · [Dated public browser audit history](https://github.com/AndrewLamSingapore/authority-engine/actions/workflows/live-public-browser-evidence.yml) · [Ecosystem evidence profile](https://github.com/AndrewLamSingapore).
