@@ -57,6 +57,7 @@ export default async function handler(req,res){if(process.env.VERCEL_ENV==='prev
     const body=typeof req.body==='string'?JSON.parse(req.body):req.body||{};
     const action=clean(body.action,20);
     if(action==='start'){
+      if(process.env.GAME_INTELLIGENCE_MODE==='local-only')return res.status(503).json({error:'cinematic_disabled',message:'Local-only intelligence mode does not generate provider video.'});
       if(process.env.CINEMATIC_GENERATION_ENABLED!=='true')return res.status(503).json({error:'cinematic_disabled',message:'Cinematic generation is disabled until gateway capacity is explicitly enabled.'});
       const campaignId=clean(body.campaign_id,80);
       if(!/^[0-9a-f-]{36}$/i.test(campaignId))return res.status(400).json({error:'invalid_campaign_id'});
@@ -89,7 +90,7 @@ export default async function handler(req,res){if(process.env.VERCEL_ENV==='prev
       let job=jobs?.[0];
       if(!job)return res.status(404).json({error:'cinematic_job_not_found'});
       if(['READY','FAILED'].includes(job.status))return res.status(200).json({job:publicJob(job),cached:true});
-      if(!job.operation)return res.status(200).json({job:publicJob(job)});
+      if(!job.operation||process.env.GAME_INTELLIGENCE_MODE==='local-only')return res.status(200).json({job:publicJob(job)});
       const result=await getVideoStatus(gateway.video(job.model||MODEL),{operation:job.operation,maxRetries:1});
       if(result.status==='pending'){
         job=one(await rpc('transition_cinematic_job',{p_job_id:job.id,p_status:'PROCESSING'},auth));
