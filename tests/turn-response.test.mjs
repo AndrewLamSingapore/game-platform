@@ -41,3 +41,15 @@ test('real narration handler streams provider deltas, then validates the complet
  const events=[];await consumeEvents(bodyFrom(res.chunks),(e,d)=>events.push([e,d]));assert.equal(events[0][0],'narrative');assert.equal(events.at(-1)[0],'result');assert.equal(events.at(-1)[1].narrative,generated.narrative);assert.ok(res.ended);
  }finally{global.fetch=original;if(previous===undefined)delete process.env.AI_GATEWAY_API_KEY;else process.env.AI_GATEWAY_API_KEY=previous;}
 });
+
+
+test('local-only narration policy ignores ambient provider credentials but retains admission',async()=>{
+ const original=global.fetch;const oldMode=process.env.GAME_INTELLIGENCE_MODE;const oldToken=process.env.AI_GATEWAY_API_KEY;
+ process.env.GAME_INTELLIGENCE_MODE='local-only';process.env.AI_GATEWAY_API_KEY='fixture-only';
+ const calls=[];
+ try {
+  global.fetch=async(url)=>{calls.push(url);if(url.includes('/auth/'))return Response.json({id:'fixture'});if(url.includes('campaign_members'))return Response.json([{role:'OWNER'}]);if(url.includes('admit_game_narration'))return Response.json(true);throw Error('External model call forbidden');};
+  const res=fakeRes();await narrate({method:'POST',headers:{authorization:'Bearer fixture'},body:{campaign_id:'fixture',context:{player_action:'Open the gate'}}},res);
+  assert.equal(res.statusCode,200);assert.equal(res.body.generation.mode,'deterministic_fallback');assert.equal(res.body.generation.reason,'operator_local_only');assert.equal(res.body.choices.length,3);assert.equal(calls.length,3);
+ } finally {global.fetch=original;if(oldMode===undefined)delete process.env.GAME_INTELLIGENCE_MODE;else process.env.GAME_INTELLIGENCE_MODE=oldMode;if(oldToken===undefined)delete process.env.AI_GATEWAY_API_KEY;else process.env.AI_GATEWAY_API_KEY=oldToken;}
+});
