@@ -107,6 +107,35 @@ try {
       console.log(`PASS P4F ${width}px touch: no horizontal overflow, tap move and saved reload`);
     });
   }
+  for (const width of [390, 1360]) {
+    await withFixture({width,height:850},async ({page,fixture})=>{
+      const before=fixture.statistics().events;
+      await page.goto(new URL('/tabletop/practice-zh.html?save=local',fixture.url).href);
+      await page.getByRole('button',{name:'开始 / 恢复本机冒险',exact:true}).click();
+      await page.locator('#notice').filter({hasText:'记录版本 0'}).waitFor();
+      assert.equal(await page.locator('html').getAttribute('lang'),'zh-CN');
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth<=2));
+      await page.getByRole('button',{name:'古老档案馆',exact:true}).click();
+      assert.match(await page.locator('#preview').innerText(),/相邻/);
+      assert.equal(await page.locator('#move').isDisabled(),true);
+      await page.getByRole('button',{name:'灯笼集市 · 相邻',exact:true}).click();
+      await page.locator('#move').click();
+      await page.locator('#notice').filter({hasText:'记录版本 1'}).waitFor();
+      await page.reload();
+      await page.getByRole('button',{name:'开始 / 恢复本机冒险',exact:true}).click();
+      await page.locator('#notice').filter({hasText:'记录版本 1'}).waitFor();
+      assert.match(await page.locator('#stats').innerText(),/灯笼集市/);
+      for(let day=0;day<3;day++){
+        await page.locator('#end').click();
+        await page.locator('#notice').filter({hasText:'记录版本 '+(day+2)}).waitFor();
+      }
+      assert.match(await page.locator('#outcome').innerText(),/失败/);
+      await page.locator('#restart').click();
+      await page.locator('#notice').filter({hasText:'记录版本 5'}).waitFor();
+      assert.equal(fixture.statistics().events,before);
+      console.log('PASS Chinese local board '+width+'px: movement validation, reload, defeat, restart; no server actions');
+    });
+  }
   console.log('PASS P4F all disposable Chromium tabletop browser checks');
 } catch (error) {
   console.error('FAIL P4F browser acceptance: ' + error.message.slice(0, 2000));

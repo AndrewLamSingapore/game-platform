@@ -18,6 +18,7 @@ const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; cha
 function staticPath(pathname) {
   if (pathname === '/' || pathname === '/tabletop' || pathname === '/tabletop/' ||
       pathname === '/tabletop/practice' || pathname === '/tabletop/practice/') return 'tabletop/index.html';
+  if (pathname === '/tabletop/practice-zh.html') return 'tabletop/practice-zh.html';
   if (/^\/tabletop\/[a-z-]+\.(?:js|css)$/.test(pathname) ||
       /^\/src\/tabletop\/[a-z-]+\.js$/.test(pathname) ||
       ['/src/character-adaptation.js','/src/character-memory.js','/src/game-systems.js'].includes(pathname) ||
