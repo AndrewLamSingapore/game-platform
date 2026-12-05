@@ -9,6 +9,11 @@ const makeButton = (doc, label, className) => {
   return button;
 };
 const labelError = error => ({
+  local_save_invalid: 'The local journal is invalid or incompatible. Clear it explicitly to start again.',
+  local_save_unavailable: 'Device storage is unavailable. The action was not committed.',
+  local_save_changed: 'Another tab changed the local save. Reload and resume before playing.',
+  local_save_missing: 'The local save is missing. Reload to start again.',
+  local_save_full: 'The 256-action local journal is full. Clear it explicitly to begin a new adventure.',
   network_uncertain: 'The connection is uncertain. Retry the same saved request ID before taking another action.',
   pending_request_needs_resolution: 'Resolve the pending request before making another move.',
   nonadjacent_move: 'Move only to a connected adjacent region.',
@@ -27,25 +32,25 @@ const labelError = error => ({
   tabletop_schema_unavailable: 'The staging database has not been commissioned; never use production as a substitute.',
 })[error?.code] || `Action not committed: ${error?.code || 'service unavailable'}.`;
 
-export async function startTabletopPlay(doc, controller, { mode = 'local' } = {}) {
+export async function startTabletopPlay(doc, controller, { mode = 'local', saveOnDevice = false } = {}) {
   if (!['local', 'staging', 'practice'].includes(mode) || !controller) throw new TypeError('Playable controller required');
   const staging = mode === 'staging';
   const practice = mode === 'practice';
   doc.title = practice ? 'The Broken Seal — Free Practice Adventure | Living Worlds' : `Living Worlds — ${staging ? 'Staging' : 'Local'} Tabletop Playtest`;
   el(doc, 'page-title').textContent = practice ? 'The Broken Seal · Practice Adventure' : `The Broken Seal · ${staging ? 'Staging' : 'Local'} Playtest`;
-  doc.querySelector('.preview-indicator').textContent = practice ? 'FREE PRACTICE · NO SAVE' : staging ? 'PRIVATE STAGING · NOT PUBLIC' : 'LOCAL PLAYTEST · NOT PRODUCTION';
+  doc.querySelector('.preview-indicator').textContent = practice ? (saveOnDevice ? 'DEVICE-LOCAL PRACTICE · SAVE ON' : 'FREE PRACTICE · NO SAVE') : staging ? 'PRIVATE STAGING · NOT PUBLIC' : 'LOCAL PLAYTEST · NOT PRODUCTION';
   const practiceLink = doc.querySelector('.practice-link');
   if (practiceLink) practiceLink.hidden = true;
   doc.querySelector('.release-note p').textContent = practice
-    ? 'Play the complete original six-region adventure in this browser. Every move and card follows the deterministic Ashen Gate rules, but this is an isolated practice table: no sign-in, network game actions, cloud storage or saved campaign. Refreshing the page resets progress.'
+    ? saveOnDevice ? 'Play the complete original adventure with a device-local action journal. Start or resume after reload. Use one tab only; no account, cloud save or hosted campaign. Clearing browser data removes progress. The journal is limited to 256 actions.' : 'Play the complete original six-region adventure in this browser. Every move and card follows the deterministic Ashen Gate rules, but this is an isolated practice table: no sign-in, network game actions, cloud storage or saved campaign. Refreshing the page resets progress.'
     : staging
     ? 'This unreleased mode uses real guest authentication and staging-only saved games. It must run against a separate commissioned Supabase project. No production data or accounts are involved.'
     : 'This is a localhost-only development game. Actions run through the original server-side rules and are stored in the local server process. No real account, Supabase project, production session or cloud database is involved. Restarting the server resets progress.';
   doc.querySelector('.chapter-nav-title .eyebrow').textContent = 'ADVENTURE COMMANDS';
-  doc.querySelector('.chapter-nav-title small').textContent = practice ? 'Make moves and play cards; nothing is sent or saved.' : 'Every action waits for a committed server response.';
+  doc.querySelector('.chapter-nav-title small').textContent = practice ? (saveOnDevice ? 'Make moves and play cards; only this device stores your practice actions.' : 'Make moves and play cards; nothing is sent or saved.') : 'Every action waits for a committed server response.';
   doc.querySelector('.hand-notice').textContent = practice ? 'Select a card, then choose Play selected card. Practice rules check costs and quest requirements.' : 'Select a card, then choose Play selected card. The rules server validates the request.';
   doc.querySelector('.tabletop-footer p:last-child').textContent = practice
-    ? 'Self-contained practice only. Reloading clears this adventure; it cannot access or change saved Living Worlds campaigns.'
+    ? saveOnDevice ? 'Device-local practice only. No cloud sync, trusted competitive record or connection to saved campaigns.' : 'Self-contained practice only. Reloading clears this adventure; it cannot access or change saved Living Worlds campaigns.'
     : staging
     ? 'Staging only. Progress is saved remotely after the server commits it. Not a public release.'
     : 'Local-only gameplay fixture. Not a public release. Browser reload retains the session while this server process runs.';
@@ -107,12 +112,21 @@ export async function startTabletopPlay(doc, controller, { mode = 'local' } = {}
       else {
         const result = controller.inspect(action);
         practiceHint.textContent = result.allowed ? `Action available · ${result.actionPointsAfter} action points remaining after this move or card.` : labelError(result);
+        if (result.allowed && result.consequence) {
+          const effect = result.consequence;
+          const details = [];
+          if (effect.healthDelta) details.push('Health change: ' + (effect.healthDelta > 0 ? '+' : '') + effect.healthDelta);
+          if (effect.newlyAchievedObjectives.length) details.push('New objectives: ' + effect.newlyAchievedObjectives.join(', '));
+          if (effect.guardPending) details.push('Sentinel encounter remains unresolved');
+          if (effect.statusAfter !== 'active') details.push('Attempt would end: ' + effect.statusAfter);
+          if (details.length) practiceHint.textContent += ' · ' + details.join(' · ') + '. Preview only.';
+        }
         if (!result.allowed) { if (selectedCard) playButton.disabled = true; else moveButton.disabled = true; }
       }
       moveButton.setAttribute('aria-describedby', practiceHint.id);
       playButton.setAttribute('aria-describedby', practiceHint.id);
     }
-    startButton.textContent = current ? practice ? 'Practice underway' : 'Session started' : practice ? 'Start practice' : 'Start adventure';
+    startButton.textContent = current ? practice ? 'Practice underway' : 'Session started' : practice ? (saveOnDevice ? 'Start / resume locally' : 'Start practice') : 'Start adventure';
   }
 
   function selectRegion(regionId) {
@@ -165,7 +179,7 @@ export async function startTabletopPlay(doc, controller, { mode = 'local' } = {}
   else {
     render(); announce(doc, controller.state ? 'Saved adventure ready.' : staging
       ? 'Staging ready. Start adventure to create or resume your private test campaign.'
-      : practice ? 'Practice table ready. Start your adventure. Reloading clears progress.'
+      : practice ? (saveOnDevice ? 'Device-local table ready. Choose Start / resume locally.' : 'Practice table ready. Start your adventure. Reloading clears progress.')
       : 'Local playtest ready. Start adventure to create a fixture session.');
   }
 }

@@ -8,6 +8,14 @@ An independent working prototype of an AI-assisted persistent role-playing platf
 
 This product implements Shared Design Language v1 concepts independently. It owns its runtime, database, secrets and deployment. Optional portfolio event exchange and public navigation connect it to the wider work without transferring game authority.
 
+## Independent device-local tabletop practice
+
+The existing no-save practice remains unchanged. An explicit [device-local practice mode](https://living-worlds-andrew-lam-singapore.vercel.app/tabletop/practice?save=local) records a bounded journal of validated actions and reconstructs game state using the owning deterministic rules. No model inference, account, hosted game API or database is required. This is a device-only teaching adventure, not a server-authoritative campaign or competitive record. Use one tab; clearing browser storage or explicitly clearing the journal deletes progress. The journal allows 256 actions and rejects malformed or incompatible data rather than silently restoring it. Run `npm run dev:tabletop` and open `http://127.0.0.1:8766/tabletop/practice?save=local`; verify with `node --test tests/tabletop-saved-practice.test.mjs`. Source and deployment acceptance remain separate.
+
+## Independent intelligence replacement
+
+Narration now runs the existing deterministic rule-based narrator unconditionally; ambient provider keys cannot activate an external model. The historical video API retires new generation and polling, preserving only authorized historical metadata. The existing browser-prepared cinematic experience (`cinematics.js`) supplies the active animation. Authentication, campaign membership, quota and database persistence remain required for hosted campaigns. Device-local tabletop remains database-free. This is not a claim of generative-model-equivalent narrative or video quality. Historical provider code remains in Git history. No production deployment has been changed by this candidate.
+
 ## Public verification pathway
 
 [Portfolio public Trust Centre](https://authority-engine-app.vercel.app/about#trust) · [Dated public browser audit history](https://github.com/AndrewLamSingapore/authority-engine/actions/workflows/live-public-browser-evidence.yml) · [Ecosystem evidence profile](https://github.com/AndrewLamSingapore).
@@ -184,3 +192,20 @@ Interactive narrative and browser-only tabletop practice, with saved tabletop re
 
 Sky Tablet's Project Genesis and Authority Engine's updated cinematic journey have been merged in source; deployment and independent acceptance remain separate. Each product retains ownership of its source, data, runtime and release gates. No new private integration, commercial availability or verified outcome is implied by this narrative alignment.
 <!-- /portfolio-cinematic-alignment-20261202 -->
+
+## 中文桌游练习 · Chinese practice adventure
+
+The separate `tabletop/practice-zh.html` candidate presents the original six regions, five card types, objectives and committed rules in Simplified Chinese. Temporary mode is default; `?save=local` explicitly opts into the same bounded device journal as English practice. No network inference or hosted campaign access. Automated terminology/rule tests are added; the new board still requires actual browser, keyboard, screen-reader and physical-device acceptance. No production deployment is requested.
+
+## Independent Python practice replay / 独立 Python 桌游回放
+
+The standalone script accepts the exact version-1 device practice action journal from stdin, replays the original curated seed 17 and returns JSON containing the entire derived state and actions. It does not trust imported snapshots, change the browser save, connect to a hosted campaign, or write a file. Run with Python 3.10+ and no dependencies:
+
+```sh
+python -I -S scripts/portable-tabletop.py < practice-journal.json
+node --test tests/portable-tabletop.test.mjs
+``
+
+A journal is shaped as `{"version":1,"actions":[{"type":"MOVE","destination":"lantern-market"}]}`. No credentials or private records are needed. Cross-runtime tests compare all state fields, history, shuffle order, victory, defeat, restart, and invalid journals against the owning JS engine. Node is required only for parity tests. This is a separate replay utility, not a new rules authority or interactive Python game. The portable reader deliberately rejects duplicate JSON keys and imposes a UTF-8 byte limit; it may reject malformed inputs the browser tolerates. No physical-device or live campaign qualification is implied.
+
+中文：独立回放本地练习行动记录，保留原版规则、随机种子及胜负判断。不联网、不调用模型、不修改存档。不是多人战役服务。
