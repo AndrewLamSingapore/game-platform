@@ -196,3 +196,16 @@ Sky Tablet's Project Genesis and Authority Engine's updated cinematic journey ha
 ## 中文桌游练习 · Chinese practice adventure
 
 The separate `tabletop/practice-zh.html` candidate presents the original six regions, five card types, objectives and committed rules in Simplified Chinese. Temporary mode is default; `?save=local` explicitly opts into the same bounded device journal as English practice. No network inference or hosted campaign access. Automated terminology/rule tests are added; the new board still requires actual browser, keyboard, screen-reader and physical-device acceptance. No production deployment is requested.
+
+## Independent Python practice replay / 独立 Python 桌游回放
+
+The standalone script accepts the exact version-1 device practice action journal from stdin, replays the original curated seed 17 and returns JSON containing the entire derived state and actions. It does not trust imported snapshots, change the browser save, connect to a hosted campaign, or write a file. Run with Python 3.10+ and no dependencies:
+
+```sh
+python -I -S scripts/portable-tabletop.py < practice-journal.json
+node --test tests/portable-tabletop.test.mjs
+``
+
+A journal is shaped as `{"version":1,"actions":[{"type":"MOVE","destination":"lantern-market"}]}`. No credentials or private records are needed. Cross-runtime tests compare all state fields, history, shuffle order, victory, defeat, restart, and invalid journals against the owning JS engine. Node is required only for parity tests. This is a separate replay utility, not a new rules authority or interactive Python game. The portable reader deliberately rejects duplicate JSON keys and imposes a UTF-8 byte limit; it may reject malformed inputs the browser tolerates. No physical-device or live campaign qualification is implied.
+
+中文：独立回放本地练习行动记录，保留原版规则、随机种子及胜负判断。不联网、不调用模型、不修改存档。不是多人战役服务。
