@@ -192,3 +192,7 @@ Interactive narrative and browser-only tabletop practice, with saved tabletop re
 
 Sky Tablet's Project Genesis and Authority Engine's updated cinematic journey have been merged in source; deployment and independent acceptance remain separate. Each product retains ownership of its source, data, runtime and release gates. No new private integration, commercial availability or verified outcome is implied by this narrative alignment.
 <!-- /portfolio-cinematic-alignment-20261202 -->
+
+## 中文桌游练习 · Chinese practice adventure
+
+The separate `tabletop/practice-zh.html` candidate presents the original six regions, five card types, objectives and committed rules in Simplified Chinese. Temporary mode is default; `?save=local` explicitly opts into the same bounded device journal as English practice. No network inference or hosted campaign access. Automated terminology/rule tests are added; the new board still requires actual browser, keyboard, screen-reader and physical-device acceptance. No production deployment is requested.

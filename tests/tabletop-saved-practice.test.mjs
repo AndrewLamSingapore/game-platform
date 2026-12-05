@@ -73,3 +73,17 @@ test('saved practice consequence previews match committed rules and never change
   }
   assert.equal(game.state.status, 'won');
 });
+
+test('Chinese practice terminology covers the canonical regions, cards, objectives and save errors',async()=> {
+ const {regionsZh,cardsZh,objectivesZh,errorZh,statusZh}=await import('../src/tabletop/practice-zh-copy.js');
+ const {REGIONS,CARDS,OBJECTIVES}=await import('../src/tabletop/demo-data.js');
+ assert.deepEqual(Object.keys(regionsZh).sort(),Object.keys(REGIONS).sort());
+ assert.deepEqual(Object.keys(cardsZh).sort(),Object.keys(CARDS).sort());
+ assert.deepEqual(Object.keys(objectivesZh).sort(),OBJECTIVES.map(x=>x.id).sort());
+ const game=createSavedPracticeController(storage());await game.start();
+ assert.equal(statusZh(game.state),'任务进行中');
+ for(const action of DEMO_STAGES.find(x=>x.id==='victory').actions)await game.act(action);
+ assert.match(statusZh(game.state),/胜利/);
+ assert.match(errorZh('local_save_changed'),/重新读取/);
+ assert.match(errorZh('nonadjacent_move'),/相邻/);
+});
